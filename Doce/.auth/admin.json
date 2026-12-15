@@ -1,0 +1,22 @@
+{
+  "cookies": [],
+  "origins": [
+    {
+      "origin": "http://localhost:3000",
+      "localStorage": [
+        {
+          "name": "usuario",
+          "value": "{\"id\":1,\"nome\":\"Admin Doce Gula\",\"email\":\"admin@docegula.com\",\"telefone\":null,\"role\":\"admin\",\"email_verificado\":true}"
+        },
+        {
+          "name": "token",
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhZG1pbkBkb2NlZ3VsYS5jb20iLCJyb2xlIjoiYWRtaW4iLCJqdGkiOiJmYzdjODNkNC0xZTllLTRkZDItYmYyOC1lNWFmYjQzNGUxMzUiLCJpYXQiOjE3OTcyOTY1NzcsImV4cCI6MTc5NzI5NzQ3N30.TAljSqQQlbroUnVKCD42wsjGVorKaHMVOP89GiTBZqs"
+        },
+        {
+          "name": "refresh_token",
+          "value": "e38efd2c25f7537f98525af2f6ea1d6a6a05c02eb810e05a41b3c5b47f4667edaf6c390bdc4d6141aa80ffb12d3338e7728b3ec85e1b72845cbadb8cbd376f1f"
+        }
+      ]
+    }
+  ]
+}

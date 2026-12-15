@@ -1,0 +1,20 @@
+{
+  "name": "Doce Gula — Lanches e Doces",
+  "short_name": "Doce Gula",
+  "description": "Bateu a gula? A gente resolve. Lanches, doces e bebidas artesanais.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFF7EF",
+  "theme_color": "#C9184A",
+  "orientation": "portrait",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icons/icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ],
+  "categories": ["food", "shopping"],
+  "shortcuts": [
+    { "name": "Cardápio", "url": "/", "description": "Ver cardápio" },
+    { "name": "Meus pedidos", "url": "/conta.html", "description": "Acompanhar pedidos" }
+  ]
+}

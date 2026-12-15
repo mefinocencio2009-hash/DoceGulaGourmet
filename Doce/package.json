@@ -1,0 +1,40 @@
+{
+    "name": "doce-gula",
+    "version": "1.0.0",
+    "description": "Loja de lanches e doces - Doce Gula",
+    "type": "module",
+    "main": "src/server.js",
+    "scripts": {
+    "seed:real": "node scripts/seed-real.js",
+        "dev": "nodemon src/server.js",
+        "start": "node src/server.js",
+        "db:reset": "node -e \"const fs=require('fs');const p='database/docegula.db';if(fs.existsSync(p))fs.unlinkSync(p);console.log('Banco apagado. Ele sera recriado ao subir o servidor.');\"",
+        "seed:admin": "node scripts/seed-admin.js",
+        "test": "playwright test",
+        "test:ui": "playwright test --ui",
+        "test:headed": "playwright test --headed"
+    },
+    "keywords": [
+        "lanches",
+        "doces",
+        "delivery"
+    ],
+    "author": "Doce Gula",
+    "license": "ISC",
+    "dependencies": {
+        "better-sqlite3": "^13.0.3",
+        "cors": "^2.8.5",
+        "dotenv": "^16.4.7",
+        "express": "^4.21.2",
+        "express-rate-limit": "^7.5.0",
+        "helmet": "^8.0.0",
+        "jsonwebtoken": "^9.0.2",
+        "multer": "^2.0.1",
+        "nodemailer": "^10.6.7",
+        "sharp": "^0.35.6"
+    },
+    "devDependencies": {
+        "@playwright/test": "^1.66.0",
+        "nodemon": "^3.1.9"
+    }
+}

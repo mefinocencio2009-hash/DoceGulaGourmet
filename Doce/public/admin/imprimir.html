@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Imprimir pedido - Doce Gula</title>
+  <style>
+    @page { size: 80mm auto; margin: 4mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Courier New', monospace; font-size: 12px; width: 80mm; padding: 4mm; background: white; color: black; line-height: 1.4; }
+    h1 { font-size: 18px; text-align: center; margin-bottom: 4px; letter-spacing: 1px; }
+    .subtitulo { text-align: center; font-size: 10px; margin-bottom: 10px; }
+    .linha { border-top: 1px dashed #000; margin: 8px 0; }
+    .linha-solida { border-top: 1px solid #000; margin: 8px 0; }
+    .header-pedido { text-align: center; font-weight: bold; font-size: 14px; margin: 6px 0; }
+    .info { font-size: 11px; margin: 4px 0; }
+    .info strong { font-weight: bold; }
+    .itens { margin: 8px 0; }
+    .item { display: flex; justify-content: space-between; margin: 3px 0; font-size: 12px; }
+    .item-nome { flex: 1; }
+    .item-qtd { margin: 0 6px; }
+    .item-valor { white-space: nowrap; }
+    .item-obs { font-size: 10px; color: #000; padding-left: 16px; font-style: italic; }
+    .total-linha { display: flex; justify-content: space-between; font-size: 13px; margin: 3px 0; }
+    .total-linha.total { font-weight: bold; font-size: 15px; margin-top: 6px; padding-top: 4px; border-top: 1px solid #000; }
+    .endereco { font-size: 11px; margin: 6px 0; padding: 4px 0; border-top: 1px dashed #000; border-bottom: 1px dashed #000; }
+    .obs-geral { font-size: 11px; font-weight: bold; margin: 6px 0; padding: 4px; border: 1px solid #000; }
+    .rodape { text-align: center; font-size: 10px; margin-top: 10px; }
+    .acoes { display: flex; gap: 8px; margin-bottom: 10px; }
+    .acoes button { flex: 1; padding: 8px; font-size: 12px; cursor: pointer; border: 1px solid #000; background: white; }
+    .acoes button.primary { background: #000; color: white; }
+    @media print {
+      .acoes { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="acoes">
+    <button class="primary" onclick="window.print()">Imprimir</button>
+    <button onclick="window.close()">Fechar</button>
+  </div>
+  <div id="conteudo">Carregando pedido...</div>
+
+  <script src="/js/admin-common.js"></script>
+  <script>
+    async function carregar() {
+      const id = new URLSearchParams(location.search).get('id');
+      if (!id) { document.getElementById('conteudo').textContent = 'ID do pedido nao informado'; return; }
+      try {
+        const data = await adminFetch('/pedidos/' + id);
+        const p = data.pedido;
+        const cfg = await adminFetch('/config');
+        render(p, cfg);
+      } catch (err) {
+        document.getElementById('conteudo').textContent = 'Erro: ' + err.message;
+      }
+    }
+
+    function fmtPreco(v) { return 'R$ ' + Number(v).toFixed(2).replace('.', ','); }
+    function fmtData(s) {
+      const d = new Date(s);
+      return d.toLocaleDateString('pt-BR') + ' ' + d.toLocaleTimeString('pt-BR').slice(0,5);
+    }
+
+    function render(p, cfg) {
+      const itens = p.itens.map(i => {
+        const obs = i.observacao ? '<div class="item-obs">Obs: ' + i.observacao + '</div>' : '';
+        return '<div class="item"><span class="item-nome">' + i.produto_nome + '</span><span class="item-qtd">' + i.quantidade + 'x</span><span class="item-valor">' + fmtPreco(i.subtotal) + '</span></div>' + obs;
+      }).join('');
+
+      const endereco = p.tipo_entrega === 'entrega' ? (
+        '<div class="endereco"><strong>ENTREGA</strong><br>' +
+        (p.endereco_rua || '') + ', ' + (p.endereco_numero || '') + (p.endereco_complemento ? ' - ' + p.endereco_complemento : '') + '<br>' +
+        (p.endereco_bairro || '') + ' - ' + (p.endereco_cidade || '') + '<br>' +
+        'CEP: ' + (p.endereco_cep || '') +
+        '</div>'
+      ) : '<div class="endereco"><strong>RETIRADA NA LOJA</strong></div>';
+
+      const obsGeral = p.observacao ? '<div class="obs-geral">OBS: ' + p.observacao + '</div>' : '';
+
+      const descontoLinha = p.desconto > 0 ? '<div class="total-linha"><span>Desconto</span><span>-' + fmtPreco(p.desconto) + '</span></div>' : '';
+      const taxa = p.tipo_entrega === 'entrega' ? '<div class="total-linha"><span>Taxa entrega</span><span>' + fmtPreco(p.taxa_entrega) + '</span></div>' : '';
+
+      document.getElementById('conteudo').innerHTML =
+        '<h1>' + (cfg.nome_loja || 'DOCE GULA') + '</h1>' +
+        '<div class="subtitulo">' + (cfg.endereco_loja || '') + '</div>' +
+        (cfg.whatsapp_loja ? '<div class="subtitulo">Tel: ' + cfg.whatsapp_loja + '</div>' : '') +
+        '<div class="linha-solida"></div>' +
+        '<div class="header-pedido">PEDIDO #' + p.id + '</div>' +
+        '<div class="info"><strong>Data:</strong> ' + fmtData(p.criado_em) + '</div>' +
+        '<div class="info"><strong>Cliente:</strong> ' + (p.cliente ? p.cliente.nome : 'N/A') + '</div>' +
+        (p.cliente && p.cliente.telefone ? '<div class="info"><strong>Tel:</strong> ' + p.cliente.telefone + '</div>' : '') +
+        '<div class="info"><strong>Pagamento:</strong> ' + p.forma_pagamento.toUpperCase() + '</div>' +
+        '<div class="linha"></div>' +
+        '<div class="itens">' + itens + '</div>' +
+        '<div class="linha"></div>' +
+        taxa +
+        descontoLinha +
+        '<div class="total-linha total"><span>TOTAL</span><span>' + fmtPreco(p.total) + '</span></div>' +
+        endereco +
+        obsGeral +
+        '<div class="linha-solida"></div>' +
+        '<div class="rodape">Obrigado pela preferencia!</div>';
+    }
+
+    document.addEventListener('DOMContentLoaded', carregar);
+  </script>
+</body>
+</html>

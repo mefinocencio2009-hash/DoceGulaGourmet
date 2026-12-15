@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cupons - Doce Gula Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside id="sidebar"></aside>
+    <main class="admin-main">
+      <div class="admin-header">
+        <div><h1>Cupons</h1><p class="subtitulo">Codigos de desconto</p></div>
+        <button class="btn-admin btn-admin-primary" onclick="abrirForm()">+ Novo cupom</button>
+      </div>
+      <div class="tabela-wrap">
+        <table>
+          <thead><tr><th>Codigo</th><th>Tipo</th><th>Valor</th><th>Minimo</th><th>Validade</th><th>Usos</th><th>Status</th><th>Acoes</th></tr></thead>
+          <tbody id="tbody-cupons"><tr><td colspan="8" class="vazio">Carregando...</td></tr></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <div id="modal-form" class="modal-overlay hidden">
+    <div class="modal-admin">
+      <button class="btn-fechar" onclick="fecharForm()">X</button>
+      <h2 id="form-titulo">Novo cupom</h2>
+      <form class="form-admin" id="form-cupom">
+        <input type="hidden" id="form-id">
+        <label>Codigo <input type="text" id="form-codigo" required placeholder="BEMVINDO10" style="text-transform:uppercase"></label>
+        <div class="row">
+          <label>Tipo <select id="form-tipo"><option value="percentual">Percentual (%)</option><option value="fixo">Fixo (R$)</option></select></label>
+          <label>Valor <input type="number" id="form-valor" step="0.01" min="0.01" required></label>
+        </div>
+        <div class="row">
+          <label>Minimo de compra (R$) <input type="number" id="form-minimo" step="0.01" min="0" value="0"></label>
+          <label>Usos maximos <input type="number" id="form-max" min="1" placeholder="ilimitado"></label>
+        </div>
+        <label>Validade <input type="datetime-local" id="form-validade"></label>
+        <button type="submit" class="btn-admin btn-admin-primary btn-block">Salvar</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/js/admin-common.js"></script>
+  <script src="/js/admin-cupons.js"></script>
+</body>
+</html>

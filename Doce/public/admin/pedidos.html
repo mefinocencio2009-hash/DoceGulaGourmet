@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedidos - Doce Gula Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside id="sidebar"></aside>
+    <main class="admin-main">
+      <div class="admin-header">
+        <div>
+          <h1>Pedidos</h1>
+          <p class="subtitulo">Arraste os cards para mudar o status (desktop) ou use os botoes (mobile)</p>
+        </div>
+        <div style="display:flex;gap:.5rem">
+          <button class="btn-admin btn-admin-sec" id="btn-som" type="button">Som: OFF</button>
+          <button class="btn-admin btn-admin-sec" onclick="location.reload()" type="button">Atualizar</button>
+        </div>
+      </div>
+
+      <div class="kanban" id="kanban"></div>
+      <div class="kanban-mobile" id="kanban-mobile"></div>
+    </main>
+  </div>
+
+  <div id="modal-pedido" class="modal-overlay hidden">
+    <div class="modal-admin">
+      <button class="btn-fechar" onclick="fecharModal()" type="button">X</button>
+      <h2 id="modal-titulo">Pedido</h2>
+      <div id="modal-conteudo"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/js/admin-common.js"></script>
+  <script src="/js/admin-pedidos.js"></script>
+</body>
+</html>

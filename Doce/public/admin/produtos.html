@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produtos - Doce Gula Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside id="sidebar"></aside>
+    <main class="admin-main">
+      <div class="admin-header">
+        <div>
+          <h1>Produtos</h1>
+          <p class="subtitulo">Gerencie o catalogo</p>
+        </div>
+        <button class="btn-admin btn-admin-primary" onclick="abrirFormulario()">+ Novo produto</button>
+      </div>
+
+      <div class="tabela-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Produto</th>
+              <th>Categoria</th>
+              <th>Preco</th>
+              <th>Estoque</th>
+              <th>Status</th>
+              <th>Acoes</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-produtos"><tr><td colspan="6" class="vazio">Carregando...</td></tr></tbody>
+        </table>
+        <div id="paginacao" class="paginacao"></div>
+      </div>
+    </main>
+  </div>
+
+  <div id="modal-form" class="modal-overlay hidden">
+    <div class="modal-admin">
+      <button class="btn-fechar" onclick="fecharFormulario()">X</button>
+      <h2 id="form-titulo">Novo produto</h2>
+      <form class="form-admin" id="form-produto">
+        <input type="hidden" id="form-id">
+        <label>Nome <input type="text" id="form-nome" required></label>
+        <label>Descricao <textarea id="form-descricao" rows="2"></textarea></label>
+        <div class="row">
+          <label>Preco (R$) <input type="number" id="form-preco" step="0.01" min="0" required></label>
+          <label>Estoque <input type="number" id="form-estoque" min="0" value="0"></label>
+        </div>
+        <label>Categoria
+          <select id="form-categoria"><option value="">Sem categoria</option></select>
+        </label>
+        <label>Imagem <input type="file" id="form-imagem" accept="image/jpeg,image/png,image/webp"></label>
+        <div id="preview-imagem" style="display:none;margin:.5rem 0"><img id="preview-img" style="max-width:120px;border-radius:8px"></div>
+        <label style="flex-direction:row;align-items:center;gap:.5rem;font-weight:500">
+          <input type="checkbox" id="form-ativo" checked style="width:auto"> Ativo no catalogo
+        </label>
+        <button type="submit" class="btn-admin btn-admin-primary btn-block">Salvar</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/js/admin-common.js"></script>
+  <script src="/js/admin-produtos.js"></script>
+</body>
+</html>

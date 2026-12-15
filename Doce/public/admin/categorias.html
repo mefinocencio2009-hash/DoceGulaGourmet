@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categorias - Doce Gula Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside id="sidebar"></aside>
+    <main class="admin-main">
+      <div class="admin-header">
+        <div>
+          <h1>Categorias</h1>
+          <p class="subtitulo">Organize o catalogo</p>
+        </div>
+        <button class="btn-admin btn-admin-primary" onclick="abrirForm()">+ Nova categoria</button>
+      </div>
+
+      <div class="tabela-wrap">
+        <table>
+          <thead>
+            <tr><th>Nome</th><th>Ordem</th><th>Status</th><th>Acoes</th></tr>
+          </thead>
+          <tbody id="tbody-cats"><tr><td colspan="4" class="vazio">Carregando...</td></tr></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <div id="modal-form" class="modal-overlay hidden">
+    <div class="modal-admin">
+      <button class="btn-fechar" onclick="fecharForm()">X</button>
+      <h2 id="form-titulo">Nova categoria</h2>
+      <form class="form-admin" id="form-cat">
+        <input type="hidden" id="form-id">
+        <label>Nome <input type="text" id="form-nome" required></label>
+        <label>Ordem de exibicao <input type="number" id="form-ordem" value="0"></label>
+        <button type="submit" class="btn-admin btn-admin-primary btn-block">Salvar</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/js/admin-common.js"></script>
+  <script src="/js/admin-categorias.js"></script>
+</body>
+</html>

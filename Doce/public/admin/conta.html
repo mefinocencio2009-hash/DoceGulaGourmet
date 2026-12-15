@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minha conta - Doce Gula Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside id="sidebar"></aside>
+    <main class="admin-main">
+      <div class="admin-header">
+        <div><h1>Minha conta</h1><p class="subtitulo">Gerencie seu perfil e senha</p></div>
+      </div>
+
+      <div style="max-width:520px">
+        <div class="chart-card" style="margin-bottom:1.5rem">
+          <h2>Dados do perfil</h2>
+          <div id="perfil-info" style="margin-top:1rem"></div>
+        </div>
+
+        <div class="chart-card">
+          <h2>Alterar senha</h2>
+          <p style="font-size:.9rem;color:#6E6E73;margin-bottom:1rem">Recomendado trocar a senha padrao antes de colocar em producao. Use no minimo 8 caracteres.</p>
+          <form class="form-admin" id="form-senha">
+            <label>Senha atual <input type="password" id="senha-atual" required autocomplete="current-password"></label>
+            <label>Nova senha <input type="password" id="senha-nova" required minlength="8" autocomplete="new-password"></label>
+            <label>Confirmar nova senha <input type="password" id="senha-conf" required minlength="8" autocomplete="new-password"></label>
+            <button type="submit" class="btn-admin btn-admin-primary btn-block">Alterar senha</button>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/js/admin-common.js"></script>
+  <script src="/js/admin-conta.js"></script>
+</body>
+</html>

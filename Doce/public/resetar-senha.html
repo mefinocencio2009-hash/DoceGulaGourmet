@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redefinir senha - Doce Gula</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/footer.css">
+  <style>
+    .auth-card { max-width: 480px; margin: 4rem auto; background: white; border-radius: 20px; padding: 2.5rem; box-shadow: 0 4px 24px rgba(0,0,0,.08); }
+    .auth-card h1 { font-family: Fraunces, serif; font-size: 1.75rem; color: var(--primaria); margin-bottom: .5rem; }
+    .auth-card p { color: var(--texto-secundario); margin-bottom: 1.5rem; font-size: .95rem; }
+  </style>
+</head>
+<body data-with-footer>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo">Doce Gula</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="auth-card">
+      <h1>Redefinir senha</h1>
+      <p>Escolha uma nova senha com no minimo 8 caracteres.</p>
+      <form id="form-reset" class="form">
+        <label>Nova senha <input type="password" id="senha-nova" required minlength="8" autocomplete="new-password"></label>
+        <label>Confirmar senha <input type="password" id="senha-conf" required minlength="8" autocomplete="new-password"></label>
+        <button type="submit" class="btn btn-primario btn-block" id="btn-salvar">Salvar nova senha</button>
+      </form>
+      <div id="sucesso" class="hidden" style="background:#D9F2E4;color:#2FA36B;padding:1rem;border-radius:10px;margin-top:1rem;font-weight:600">Senha alterada! <a href="/" style="color:#2FA36B;text-decoration:underline">Fazer login</a></div>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/footer.js"></script>
+  <script src="/js/auth-pages.js"></script>
+</body>
+</html>

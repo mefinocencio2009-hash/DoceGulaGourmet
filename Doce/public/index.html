@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doce Gula - Lanches e Doces Artesanais | Delivery</title>
+  <meta name="description" content="Bateu a gula? A gente resolve. Lanches artesanais, doces e bebidas com entrega rapida. Peca online na Doce Gula.">
+  <meta name="theme-color" content="#C9184A">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Doce Gula - Lanches e Doces Artesanais">
+  <meta property="og:description" content="Bateu a gula? A gente resolve. Peca online.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/icons/icon.svg">
+  <meta property="og:url" content="https://docegula.com.br/">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
+  <link rel="apple-touch-icon" href="/icons/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/extra.css">
+  <link rel="stylesheet" href="/css/footer.css">
+  <link rel="stylesheet" href="/css/ui-extras.css">
+  <link rel="stylesheet" href="/css/home-wow.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Restaurant","name":"Doce Gula","description":"Lanches artesanais, doces e bebidas. Delivery rapido.","servesCuisine":["Lanches","Doces","Bebidas"],"priceRange":"$$","image":"/icons/icon.svg","url":"https://docegula.com.br","telephone":"+55-11-99999-9999","address":{"@type":"PostalAddress","streetAddress":"Rua Exemplo, 123","addressLocality":"São Paulo","addressRegion":"SP","postalCode":"01000-000","addressCountry":"BR"},"acceptsReservations":"False"}
+  </script>
+</head>
+<body data-with-footer>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo" aria-label="Doce Gula - Inicio">Doce Gula</a>
+      <nav class="header-nav" aria-label="Menu principal">
+        <a href="/conta.html" id="link-conta" class="btn btn-ghost hidden">Minha conta</a>
+        <span id="usuario-nome" class="usuario-nome"></span>
+        <button id="btn-login" class="btn btn-ghost" type="button">Entrar</button>
+        <button id="btn-carrinho" class="btn btn-carrinho" type="button" aria-label="Abrir carrinho">Carrinho <span id="carrinho-contador" class="contador hidden">0</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero-section">
+    <div class="container hero-split">
+      <div class="hero-text">
+        <span class="badge">Artesanal</span>
+        <h1>Bateu a gula?<br>A gente resolve.</h1>
+        <p>Lanches, doces e bebidas feitos com carinho, entregues rapidinho na sua porta.</p>
+        <div class="hero-ctas">
+          <a href="#cardapio" class="btn btn-primario btn-lg">Ver card&aacute;pio</a>
+        </div>
+        <div class="hero-social-proof">
+          <span class="hero-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <span><strong>4.9</strong> &middot; 500+ avalia&ccedil;&otilde;es</span>
+        </div>
+        <p id="tempo-info" class="tempo-info hidden"></p>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=800&q=80" alt="X-Burger delicioso">
+        <div class="hero-badge-floating">
+          <span>&#8986;</span>
+          <span id="hero-badge-text">Entrega em ~40min</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="Cardápio" class="Cardápio-section">
+    <div class="container">
+      <h2 class="section-title">CardÁpio</h2>
+      <div class="filtros">
+        <label for="busca" style="position:absolute;left:-9999px">Buscar produto</label>
+        <input type="text" id="busca" placeholder="Buscar produto..." class="input-busca" aria-label="Buscar produto">
+      </div>
+      <div id="categorias" class="categorias-pills" role="group" aria-label="Filtrar por categoria"></div>
+      <div id="produtos" class="produtos-grid" aria-live="polite"><p class="loading">Carregando produtos...</p></div>
+    </div>
+  </section>
+
+  <div id="carrinho-overlay" class="drawer-overlay hidden"></div>
+  <aside id="carrinho-drawer" class="drawer hidden" aria-label="Carrinho">
+    <header class="drawer-header"><h2>Seu carrinho</h2><button id="fechar-carrinho" class="btn-fechar" type="button" aria-label="Fechar carrinho">X</button></header>
+    <div id="carrinho-itens" class="drawer-itens"></div>
+    <div id="carrinho-sugestoes" class="carrinho-sugestoes"></div>
+    <footer class="drawer-footer">
+      <div class="total-linha"><span>Total</span><strong id="carrinho-total">R$ 0,00</strong></div>
+      <button id="btn-finalizar" class="btn btn-primario btn-block" type="button">Finalizar pedido</button>
+    </footer>
+  </aside>
+
+  <div id="login-modal" class="modal-overlay hidden">
+    <div class="modal">
+      <button id="fechar-login" class="btn-fechar modal-fechar" type="button" aria-label="Fechar">X</button>
+      <h2 id="login-titulo">Entrar</h2>
+      <form id="form-login" class="form">
+        <label>Email <input type="email" id="login-email" required autocomplete="email"></label>
+        <label>Senha <input type="password" id="login-senha" required autocomplete="current-password"></label>
+        <button type="submit" class="btn btn-primario btn-block">Entrar</button>
+      </form>
+      <form id="form-cadastro" class="form hidden">
+        <label>Nome <input type="text" id="cad-nome" required autocomplete="name"></label>
+        <label>Email <input type="email" id="cad-email" required autocomplete="email"></label>
+        <label>Telefone <input type="tel" id="cad-telefone" autocomplete="tel"></label>
+        <label>Senha <input type="password" id="cad-senha" required minlength="6" autocomplete="new-password"></label>
+        <button type="submit" class="btn btn-primario btn-block">Cadastrar</button>
+      </form>
+      <p class="login-toggle" style="display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap"><a href="#" id="toggle-cadastro">Não tem conta? Cadastre-se</a><a href="/esqueci-senha.html" style="color:var(--texto-secundario)">Esqueci minha senha</a></p>
+    </div>
+  </div>
+
+  <div id="pwa-banner" class="pwa-banner hidden">
+    <strong>Instalar Doce Gula</strong>
+    <span style="font-size:.85rem;opacity:.9">Adicione a tela inicial e peca mais rapido.</span>
+    <div class="actions">
+      <button class="btn-instalar" onclick="instalarPWA()">Instalar</button>
+      <button class="btn-depois" onclick="document.getElementById('pwa-banner').classList.add('hidden')">Agora Não</button>
+    </div>
+  </div>
+
+  <div id="produto-modal" class="modal-overlay hidden">
+    <div class="modal produto-modal">
+      <button class="btn-fechar modal-fechar" onclick="fecharProdutoModal()" type="button" aria-label="Fechar">X</button>
+      <div class="pm-img" id="pm-img"></div>
+      <div class="pm-body">
+        <h2 id="pm-nome"></h2>
+        <p class="pm-desc" id="pm-desc"></p>
+        <div class="pm-preco">
+          <strong id="pm-preco-valor"></strong>
+          <span class="pm-esgotado hidden" id="pm-esgotado">Esgotado</span>
+        </div>
+        <div class="pm-qtd-wrap">
+          <label>Quantidade</label>
+          <div class="pm-qtd-ctrl">
+            <button type="button" onclick="pmDiminuir()">-</button>
+            <span id="pm-qtd-valor">1</span>
+            <button type="button" onclick="pmAumentar()">+</button>
+          </div>
+        </div>
+        <button class="btn btn-primario btn-block" id="pm-btn-add" onclick="pmAdicionar()" type="button">Adicionar ao carrinho</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="como-funciona-section">
+    <div class="container">
+      <h2 class="section-title" style="text-align:center">Como funciona</h2>
+      <div class="passos-grid">
+        <div class="passo">
+          <div class="passo-icon">1</div>
+          <h3>Escolha</h3>
+          <p>Monte seu pedido do jeito que voc&ecirc; gosta</p>
+        </div>
+        <div class="passo">
+          <div class="passo-icon">2</div>
+          <h3>Pague</h3>
+          <p>Pix, dinheiro ou cart&atilde;o na entrega</p>
+        </div>
+        <div class="passo">
+          <div class="passo-icon">3</div>
+          <h3>Receba</h3>
+          <p>Entregamos rapidinho na sua porta</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="depoimentos-section">
+    <div class="container">
+      <h2 class="section-title" style="text-align:center">O que dizem</h2>
+      <div class="depoimentos-grid">
+        <div class="depoimento-card">
+          <div class="depoimento-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"Melhor X-Burger da regi&atilde;o! Chega quentinho e r&aacute;pido."</p>
+          <div class="depoimento-author"><strong>Mariana S.</strong><span>Cliente desde 2023</span></div>
+        </div>
+        <div class="depoimento-card">
+          <div class="depoimento-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"Os doces s&atilde;o maravilhosos. O brownie recheado &eacute; viciante!"</p>
+          <div class="depoimento-author"><strong>Jo&atilde;o P.</strong><span>Cliente fiel</span></div>
+        </div>
+        <div class="depoimento-card">
+          <div class="depoimento-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"Atendimento excelente e entrega super r&aacute;pida. Recomendo!"</p>
+          <div class="depoimento-author"><strong>Camila R.</strong><span>Cliente desde 2024</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre" class="sobre-section hidden">
+    <div class="container sobre-grid">
+      <div class="sobre-texto">
+        <h2 id="sobre-titulo-h"></h2>
+        <p id="sobre-texto-p"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="promo-banner" class="promo-banner hidden">
+    <div class="container">
+      <div class="promo-inner" id="promo-inner">
+        <div class="promo-text">
+          <h2 id="promo-titulo"></h2>
+          <p id="promo-subtitulo"></p>
+        </div>
+        <a href="#cardapio" class="promo-cta">Ver cardapio</a>
+      </div>
+    </div>
+  </section>
+<section class="cta-banner-section">
+    <div class="container">
+      <div class="cta-inner">
+        <h2>Bateu a fome?</h2>
+        <p>Pe&ccedil;a agora e receba em minutos</p>
+        <a href="#cardapio" class="btn btn-primario">Pe&ccedil;a agora</a>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/ui-extras.js"></script>
+  <script src="/js/carrinho.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/a11y.js"></script>
+  <script src="/js/whatsapp.js"></script>
+  <script src="/js/pwa.js"></script>
+  <script src="/js/footer.js"></script>
+</body>
+</html>

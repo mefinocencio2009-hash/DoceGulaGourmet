@@ -1,0 +1,53 @@
+/* Botao WhatsApp flutuante */
+.whatsapp-float {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #25D366;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4);
+  z-index: 90;
+  transition: transform .15s, box-shadow .15s;
+}
+.whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 8px 24px rgba(37, 211, 102, 0.5); }
+.whatsapp-float:focus-visible { outline: 3px solid #1a9c4d; outline-offset: 2px; }
+
+/* Banner PWA install */
+.pwa-banner {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  max-width: 320px;
+  background: var(--texto, #2E1A16);
+  color: white;
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 12px 32px rgba(0,0,0,.25);
+  z-index: 95;
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+.pwa-banner strong { font-family: Fraunces, serif; }
+.pwa-banner .actions { display: flex; gap: .5rem; margin-top: .25rem; }
+.pwa-banner button { padding: .45rem .9rem; border-radius: 8px; font-weight: 600; font-size: .85rem; cursor: pointer; border: none; }
+.pwa-banner .btn-instalar { background: var(--primaria, #C9184A); color: white; }
+.pwa-banner .btn-depois { background: transparent; color: rgba(255,255,255,.7); }
+
+/* Acessibilidade: focus visivel em tudo */
+*:focus-visible { outline: 2px solid var(--primaria, #C9184A); outline-offset: 2px; }
+
+/* Modal com role dialog — esconder visualmente o overlay do leitor de tela quando hidden */
+.modal-overlay[aria-hidden="true"] { display: none; }
+
+@media (max-width: 640px) {
+  .whatsapp-float { bottom: 1rem; left: 1rem; width: 48px; height: 48px; }
+  .whatsapp-float svg { width: 24px; height: 24px; }
+  .pwa-banner { left: 1rem; right: 1rem; max-width: none; }
+}

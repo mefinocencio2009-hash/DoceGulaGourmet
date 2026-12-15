@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Confirmar email - Doce Gula</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/footer.css">
+  <style>
+    .auth-card { max-width: 480px; margin: 4rem auto; background: white; border-radius: 20px; padding: 2.5rem; text-align: center; box-shadow: 0 4px 24px rgba(0,0,0,.08); }
+    .auth-card h1 { font-family: Fraunces, serif; font-size: 1.75rem; color: var(--primaria); margin-bottom: 1rem; }
+    .auth-card p { color: var(--texto-secundario); margin-bottom: 1.5rem; }
+    .auth-icon { font-size: 4rem; margin-bottom: 1rem; }
+    .auth-spinner { width: 48px; height: 48px; border: 4px solid rgba(201,24,74,.2); border-top-color: var(--primaria); border-radius: 50%; margin: 0 auto 1.5rem; animation: spin 0.8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body data-with-footer>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo">Doce Gula</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="auth-card">
+      <div class="auth-spinner" id="spinner"></div>
+      <div class="auth-icon hidden" id="icone"></div>
+      <h1 id="titulo">Confirmando email...</h1>
+      <p id="mensagem">Aguarde um instante.</p>
+      <a href="/" class="btn btn-primario hidden" id="btn-voltar">Ir para o cardapio</a>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/footer.js"></script>
+  <script src="/js/auth-pages.js"></script>
+</body>
+</html>

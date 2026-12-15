@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - Doce Gula</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/ui-extras.css">
+  <link rel="stylesheet" href="/css/extra.css">
+  <link rel="stylesheet" href="/css/footer.css">
+</head>
+<body data-with-footer>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo">Doce Gula</a>
+      <a href="/" class="btn btn-ghost">Voltar</a>
+    </div>
+  </header>
+
+  <main class="container checkout-main">
+    <h1>Finalizar pedido</h1>
+    <div class="checkout-steps">
+    <div class="checkout-step active"><div class="step-num">1</div><div class="step-label">Entrega</div></div>
+    <div class="checkout-step"><div class="step-num">2</div><div class="step-label">Pagamento</div></div>
+    <div class="checkout-step"><div class="step-num">3</div><div class="step-label">Confirmar</div></div>
+  </div>
+
+  <div class="checkout-grid">
+      <section class="checkout-form-col">
+        <form id="form-pedido" class="form" onsubmit="return false;">
+          <fieldset>
+            <legend>Como voce quer receber?</legend>
+            <label class="radio-card"><input type="radio" name="tipo_entrega" value="entrega" checked><span>Entrega</span></label>
+            <label class="radio-card"><input type="radio" name="tipo_entrega" value="retirada"><span>Retirada na loja</span></label>
+          </fieldset>
+
+          <fieldset id="fieldset-Endereço">
+            <legend>Endereço de entrega</legend>
+            <div id="enderecos-salvos" class="enderecos-salvos"></div>
+            <div id="Endereço-form">
+              <label>Rua <input type="text" id="rua" required></label>
+              <div class="row">
+                <label>Numero <input type="text" id="numero" required></label>
+                <label>Complemento <input type="text" id="complemento"></label>
+              </div>
+              <label>Bairro <input type="text" id="bairro" required list="bairros-datalist"><datalist id="bairros-datalist"></datalist></label>
+              <p id="taxa-bairro-info" class="hidden" style="font-size:.85rem;color:var(--secundaria);font-weight:600;margin-top:-.5rem"></p>
+              <div class="row">
+                <label>Cidade <input type="text" id="cidade" required></label>
+                <label>CEP <input type="text" id="cep" required></label>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Forma de pagamento</legend>
+            <label class="radio-card"><input type="radio" name="forma_pagamento" value="pix" checked><span>Pix</span></label>
+            <label class="radio-card"><input type="radio" name="forma_pagamento" value="dinheiro"><span>Dinheiro na entrega</span></label>
+            <label class="radio-card"><input type="radio" name="forma_pagamento" value="cartao_entrega"><span>Cartao na entrega</span></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Cupom de desconto</legend>
+            <div class="cupom-row">
+              <input type="text" id="cupom-input" placeholder="Digite o codigo" style="text-transform:uppercase">
+              <button type="button" id="btn-aplicar-cupom" class="btn btn-primario btn-sm">Aplicar</button>
+            </div>
+            <div id="cupom-msg" class="cupom-msg hidden"></div>
+          </fieldset>
+
+          <label>Observacao geral <textarea id="observacao" rows="3" placeholder="Ex: troco para R$ 50"></textarea></label>
+        </form>
+      </section>
+
+      <aside class="checkout-resumo-col">
+        <div class="resumo-card">
+          <h2>Seu pedido</h2>
+          <div id="resumo-itens"></div>
+          <hr>
+          <div class="resumo-linha"><span>Subtotal</span><span id="resumo-subtotal">R$ 0,00</span></div>
+          <div class="resumo-linha"><span>Taxa de entrega</span><span id="resumo-taxa">R$ 5,00</span></div>
+          <div class="resumo-linha hidden" id="linha-desconto"><span>Desconto</span><span id="resumo-desconto" style="color:var(--sucesso)">-R$ 0,00</span></div>
+          <div class="resumo-linha total"><span>Total</span><strong id="resumo-total">R$ 0,00</strong></div>
+          <div id="aviso-Mánimo" class="hidden" style="background:#FFF2D9;border-left:4px solid #E8A93F;padding:.75rem 1rem;border-radius:10px;margin-bottom:1rem;font-size:.9rem;color:#B37B00;font-weight:600"></div>
+          <button id="btn-confirmar" class="btn btn-primario btn-block">Confirmar pedido</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <style>
+    .cupom-row { display: flex; gap: .5rem; }
+    .cupom-row input { flex: 1; padding: .65rem .85rem; border-radius: 10px; border: 1px solid var(--borda); font-family: inherit; font-size: .9rem; text-transform: uppercase; }
+    .cupom-msg { margin-top: .5rem; padding: .5rem .75rem; border-radius: 8px; font-size: .85rem; font-weight: 600; }
+    .cupom-msg.ok { background: #D9F2E4; color: var(--sucesso); }
+    .cupom-msg.erro { background: #F5E5E5; color: var(--erro); }
+    .enderecos-salvos { display: flex; flex-direction: column; gap: .5rem; margin-bottom: 1rem; }
+    .enderecos-salvos:empty { display: none; }
+    .enderecos-salvos .end-card { padding: .75rem 1rem; border: 2px solid var(--borda); border-radius: 10px; cursor: pointer; background: white; }
+    .enderecos-salvos .end-card:hover { border-color: var(--primaria); }
+    .enderecos-salvos .end-card.selected { border-color: var(--primaria); background: rgba(201,24,74,.04); }
+    .enderecos-salvos .end-card strong { display: block; font-size: .9rem; margin-bottom: .15rem; }
+    .enderecos-salvos .end-card p { font-size: .82rem; color: var(--texto-secundario); }
+    .end-card-novo { text-align: center; padding: .6rem; border: 2px dashed var(--borda); border-radius: 10px; color: var(--texto-secundario); background: transparent; cursor: pointer; }
+    .end-card-novo:hover { border-color: var(--primaria); color: var(--primaria); }
+  </style>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/ui-extras.js"></script>
+  <script src="/js/carrinho.js"></script>
+  <script src="/js/checkout.js"></script>
+  <script src="/js/a11y.js"></script>
+  <script src="/js/whatsapp.js"></script>
+  <script src="/js/footer.js"></script>
+</body>
+</html>

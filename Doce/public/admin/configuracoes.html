@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configuraçes - Doce Gula Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside id="sidebar"></aside>
+    <main class="admin-main">
+      <div class="admin-header">
+        <div><h1>Configuraçes</h1><p class="subtitulo">Ajustes gerais da loja</p></div>
+      </div>
+
+      <div style="max-width:640px">
+        <div class="chart-card">
+          <h2>Loja</h2>
+          <form class="form-admin" id="form-config">
+            <label>Nome da loja <input type="text" id="nome_loja" required></label>
+            <label>Endereço da loja <input type="text" id="endereco_loja"></label>
+            <label>WhatsApp da loja (Só números, com 55) <input type="text" id="whatsapp_loja" placeholder="5511999999999"></label>
+            <hr style="border:none;border-top:1px solid var(--borda);margin:1rem 0">
+            <h3 style="font-size:1rem;margin-bottom:.5rem">Tempos estimados</h3>
+            <div class="row">
+              <label>Tempo de entrega (min) <input type="number" id="tempo_entrega_min" min="5" max="180"></label>
+              <label>Tempo de retirada (min) <input type="number" id="tempo_retirada_min" min="5" max="120"></label>
+            </div>
+            <hr style="border:none;border-top:1px solid var(--borda);margin:1rem 0">
+            <h3 style="font-size:1rem;margin-bottom:.5rem">Regras de pedido</h3>
+            <div class="row">
+              <label>Pedido Mánimo (R$) <input type="number" id="pedido_minimo" step="0.01" min="0"></label>
+              <label>Taxa de entrega fixa (R$) <input type="number" id="taxa_entrega_fixa" step="0.01" min="0"></label>
+            </div>
+            <p style="font-size:.8rem;color:#6E6E73;margin-top:.5rem">Pedido Mánimo: deixe 0 para Não ter Mánimo. Taxa fixa: usada quando o bairro Não tem taxa especifica em "Entregas".</p>
+            <button type="submit" class="btn-admin btn-admin-primary btn-block" style="margin-top:1rem">Salvar Configuraçes</button>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/js/admin-common.js"></script>
+  <script src="/js/admin-configuracoes.js"></script>
+</body>
+</html>

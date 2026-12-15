@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modo cozinha - Doce Gula</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/cozinha.css">
+</head>
+<body>
+  <header class="cz-header">
+    <div class="cz-header-left">
+      <h1>Doce Gula <span>cozinha</span></h1>
+      <p id="cz-resumo">Carregando...</p>
+    </div>
+    <div class="cz-header-right">
+      <button id="cz-som" class="cz-btn-som">Som: OFF</button>
+      <button id="cz-fullscreen" class="cz-btn-outline">Tela cheia</button>
+      <a href="/admin/" class="cz-btn-outline">Sair</a>
+    </div>
+  </header>
+
+  <main id="cz-lista" class="cz-lista" aria-live="polite">
+    <p class="cz-loading">Carregando pedidos...</p>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="/js/admin-common.js"></script>
+  <script src="/js/admin-cozinha.js"></script>
+</body>
+</html>

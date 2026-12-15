@@ -1,0 +1,42 @@
+.conta-main { padding: 2.5rem 0 5rem; max-width: 1000px; }
+.conta-main h1 { font-family: Fraunces, serif; font-size: 2rem; margin-bottom: 1.5rem; }
+.tabs { display: flex; gap: .25rem; border-bottom: 2px solid var(--borda); margin-bottom: 2rem; }
+.tab { padding: .85rem 1.25rem; background: transparent; border: none; border-bottom: 2px solid transparent; margin-bottom: -2px; font-weight: 600; color: var(--texto-secundario); cursor: pointer; transition: color .15s, border-color .15s; }
+.tab:hover { color: var(--primaria); }
+.tab.active { color: var(--primaria); border-bottom-color: var(--primaria); }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+.pedido-card { background: white; border-radius: 14px; padding: 1.25rem; margin-bottom: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+.pedido-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: .75rem; gap: .5rem; flex-wrap: wrap; }
+.pedido-card-id { font-family: Fraunces, serif; font-weight: 900; color: var(--primaria); font-size: 1.1rem; }
+.pedido-card-data { font-size: .85rem; color: var(--texto-secundario); }
+.pedido-status { display: inline-block; padding: .25rem .75rem; border-radius: 999px; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.status-PENDENTE { background: #FFF2D9; color: #B37B00; }
+.status-CONFIRMADO { background: #E0F0FF; color: #1F5C99; }
+.status-EM_PREPARO { background: #FFE4C4; color: #A65A00; }
+.status-PRONTO { background: #E5F5E5; color: #2E7D32; }
+.status-SAIU_ENTREGA { background: #E8DEFF; color: #5E35B1; }
+.status-ENTREGUE { background: #D9F2E4; color: var(--sucesso); }
+.status-CANCELADO { background: #F5E5E5; color: var(--erro); }
+.pedido-itens { font-size: .9rem; color: var(--texto-secundario); margin: .5rem 0; }
+.pedido-footer { display: flex; justify-content: space-between; align-items: center; margin-top: .75rem; flex-wrap: wrap; gap: .5rem; }
+.pedido-total { font-family: Fraunces, serif; font-size: 1.2rem; font-weight: 900; color: var(--primaria); }
+.pedido-acoes { display: flex; gap: .5rem; }
+
+.endereco-card { background: white; border-radius: 14px; padding: 1.25rem; margin-top: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,.05); display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
+.endereco-card .info { flex: 1; }
+.endereco-card .info strong { display: block; margin-bottom: .3rem; }
+.endereco-card .info p { font-size: .9rem; color: var(--texto-secundario); }
+.endereco-card .badge-padrao { display: inline-block; background: var(--primaria); color: white; padding: .15rem .55rem; border-radius: 999px; font-size: .7rem; font-weight: 700; margin-left: .5rem; vertical-align: middle; }
+.endereco-card .acoes { display: flex; gap: .35rem; flex-wrap: wrap; }
+.btn-mini { padding: .4rem .75rem; border-radius: 8px; font-size: .8rem; font-weight: 600; cursor: pointer; border: 1px solid var(--borda); background: white; }
+.btn-mini:hover { background: var(--fundo); }
+.btn-mini-danger { color: var(--erro); border-color: rgba(214,69,69,.3); }
+.btn-mini-danger:hover { background: #F5E5E5; }
+
+#perfil-info { background: white; border-radius: 14px; padding: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,.05); max-width: 500px; }
+#perfil-info label { display: block; margin-bottom: 1rem; font-size: .85rem; font-weight: 600; }
+#perfil-info label span { display: block; font-weight: 400; color: var(--texto-secundario); margin-top: .25rem; padding: .5rem .75rem; background: var(--fundo); border-radius: 8px; }
+
+.pedido-vazio { text-align: center; padding: 3rem 1rem; color: var(--texto-secundario); }

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedido - Doce Gula</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/ui-extras.css">
+  <link rel="stylesheet" href="/css/extra.css">
+  <style>
+    .live-badge { display: inline-block; padding: .3rem .75rem; border-radius: 999px; font-size: .75rem; font-weight: 700; background: #D9F2E4; color: #2FA36B; margin-bottom: 1rem; }
+    .live-badge::before { content: "ââ€” "; animation: pulse 1.5s infinite; }
+    .live-badge.done { background: #E5E5EA; color: #6E6E73; }
+    .live-badge.done::before { content: ""; animation: none; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .4; } }
+  </style>
+  <link rel="stylesheet" href="/css/footer.css">
+</head>
+<body data-with-footer>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo">Doce Gula</a>
+      <a href="/conta.html" class="btn btn-ghost">Minha conta</a>
+    </div>
+  </header>
+  <main class="container pedido-main">
+    <div id="live-badge" class="live-badge">Ao vivo</div>
+    <h1 id="pedido-titulo">Pedido</h1>
+    <div id="pedido-eta" class="pedido-eta hidden"></div>
+    <div id="pedido-status" class="status-timeline"></div>
+    <div id="pedido-resumo" class="resumo-card"></div>
+    <a id="pedido-whatsapp" class="btn btn-secundario hidden" target="_blank" rel="noopener" style="margin-right:.5rem">Falar no WhatsApp</a>
+    <a href="/" class="btn btn-secundario">Voltar ao cardapio</a>
+  </main>
+  <div id="toast" class="toast hidden"></div>
+  <script src="/js/api.js"></script>
+  <script src="/js/pedido.js"></script>
+  <script src="/js/a11y.js"></script>
+  <script src="/js/whatsapp.js"></script>
+  <script src="/js/footer.js"></script>
+</body>
+</html>

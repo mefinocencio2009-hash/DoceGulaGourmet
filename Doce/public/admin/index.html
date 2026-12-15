@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Doce Gula Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside id="sidebar"></aside>
+    <main class="admin-main">
+      <div class="admin-header">
+        <div>
+          <h1>Dashboard</h1>
+          <p class="subtitulo">Visão geral da loja</p>
+        </div>
+        <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap">
+          <select id="periodo" style="padding:.65rem 1rem;cursor:pointer;border:1px solid var(--borda);background:white;border-radius:10px;font-weight:600;font-size:.9rem;font-family:inherit">
+            <option value="hoje">Hoje</option>
+            <option value="7d">Últimos 7 dias</option>
+            <option value="30d">Últimos 30 dias</option>
+          </select>
+          <button class="btn-admin btn-admin-sec" onclick="location.reload()" type="button">Atualizar</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-label">Pedidos</div><div class="kpi-valor" id="kpi-pedidos">-</div></div>
+        <div class="kpi-card"><div class="kpi-label">Faturamento</div><div class="kpi-valor destaque" id="kpi-faturamento">-</div></div>
+        <div class="kpi-card"><div class="kpi-label">Ticket medio</div><div class="kpi-valor" id="kpi-ticket">-</div></div>
+        <div class="kpi-card"><div class="kpi-label">Em andamento</div><div class="kpi-valor" id="kpi-andamento">-</div></div>
+      </div>
+
+      <div class="chart-card">
+        <h2>Faturamento no periodo</h2>
+        <div class="chart-wrap"><canvas id="chart-vendas"></canvas></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr;gap:1.5rem" class="charts-duplos">
+        <div class="chart-card">
+          <h2>Top 5 produtos</h2>
+          <div class="chart-wrap"><canvas id="chart-top"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h2>Vendas por categoria</h2>
+          <div class="chart-wrap"><canvas id="chart-categorias"></canvas></div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <style>
+    @media (min-width: 1024px) { .charts-duplos { grid-template-columns: 1fr 1fr !important; } }
+  </style>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="/js/admin-common.js"></script>
+  <script src="/js/admin-dashboard.js"></script>
+</body>
+</html>
