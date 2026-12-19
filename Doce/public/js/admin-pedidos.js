@@ -101,6 +101,13 @@ function renderKanban() {
       '</div></div>';
   }).join('');
 
+  kanban.querySelectorAll('.kanban-quick-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      quickAdvance(Number(btn.dataset.quickId), btn.dataset.quickStatus, btn);
+    });
+  });
+
   kanban.querySelectorAll('.kanban-card').forEach(card => {
     card.addEventListener('dragstart', (e) => {
       arrastando = true;
@@ -136,13 +143,38 @@ function renderKanban() {
 
 function renderCard(p) {
   const cls = classeTempo(p.criado_em, p.status);
-  return '<div class="kanban-card tempo-' + classeTempo(p.criado_em, p.status) + '" draggable="true" data-id="' + p.id + '">' +
+  const proximo = PROXIMO[p.status];
+  const labelProx = LABEL_PROXIMO[p.status] || 'Avan\u00e7ar';
+  const quickBtn = proximo
+    ? '<button class="kanban-quick-btn" data-quick-id="' + p.id + '" data-quick-status="' + p.status + '" type="button">' + labelProx + ' \u2192</button>'
+    : '';
+  return '<div class="kanban-card tempo-' + cls + '" draggable="true" data-id="' + p.id + '">' +
     '<div class="kanban-card-top"><span class="kanban-card-id">#' + p.id + '</span><span class="kanban-card-tempo ' + cls + '">' + tempoDesde(p.criado_em) + '</span></div>' +
     '<div class="kanban-card-cliente">' + esc(p.cliente_nome || 'Cliente') + '</div>' +
     '<div class="kanban-card-valor">' + fmtPreco(p.total) + '</div>' +
     '<div class="kanban-card-itens">' + (p.tipo_entrega === 'retirada' ? 'Retirada' : 'Entrega') + ' - ' + p.forma_pagamento + '</div>' +
+    quickBtn +
     '</div>';
 }
+
+async function quickAdvance(id, status, btn) {
+  const proximo = PROXIMO[status];
+  if (!proximo) return;
+  setLoading(btn, true, '');
+  try {
+    const r = await adminFetch('/pedidos/' + id + '/status', { method: 'PATCH', body: { status: proximo } });
+    if (r && r.cupons_fidelidade && r.cupons_fidelidade.length > 0) {
+      toast('Pedido #' + id + ' avan\u00e7ado! Cliente ganhou cupom de fidelidade.');
+    } else {
+      toast('Pedido #' + id + ' \u2192 ' + (LABEL_PROXIMO[status] || proximo));
+    }
+    await carregarPedidos(true);
+  } catch (err) {
+    toast(err.message, 'erro');
+    setLoading(btn, false);
+  }
+}
+window.quickAdvance = quickAdvance;
 
 function renderMobile() {
   const container = document.getElementById('kanban-mobile');

@@ -10,11 +10,11 @@
         },
         {
           "name": "token",
-          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhZG1pbkBkb2NlZ3VsYS5jb20iLCJyb2xlIjoiYWRtaW4iLCJqdGkiOiIzMjEzM2Y4YS1hNmU4LTRmNWEtYTg1ZS0xMGVhYmIwMmIzZWIiLCJpYXQiOjE3OTc2Mzk3ODQsImV4cCI6MTc5NzY0MDY4NH0.OE7ZcFQ97guVRDRHiuqin77yMuia91vOIUm6ixBHqdQ"
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhZG1pbkBkb2NlZ3VsYS5jb20iLCJyb2xlIjoiYWRtaW4iLCJqdGkiOiJkODdlMjQ1YS1mNWVhLTRkYWUtOThkZC1hODI5NWQyNDY1MmQiLCJpYXQiOjE3OTc2NDIxODcsImV4cCI6MTc5NzY0MzA4N30.Wf4oecmJKTamiVKTZSCoPCxYeqoT4AIVk4ccy8pHFfk"
         },
         {
           "name": "refresh_token",
-          "value": "34585dd2fe59cace417a900aef47d1de909b7dd97fd1b7b88f5321d7d55f206f2d92b337d244b1ffa3ad38451db30f747b265a89779ef165d11f9fe271ca7a08"
+          "value": "eab3c882b21da20b5a768d36bbe22d13132a7c634f523331f1e6fa1cd02ed1da8dc06f1a36f7330aa0399563039bd50ac36ce48408c8fd1e4d370f12a0534e01"
         }
       ]
     }

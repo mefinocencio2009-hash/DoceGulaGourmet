@@ -317,3 +317,23 @@ tr:hover td { background: #FAFAFB; }
 .tabela-wrap tr:hover td { background: #F5F5F7; }
 .thumb { transition: transform .15s; }
 tr:hover .thumb { transform: scale(1.05); }
+/* Botao rapido de avancar no kanban */
+.kanban-quick-btn {
+  display: block;
+  width: 100%;
+  margin-top: .6rem;
+  padding: .55rem .75rem;
+  border-radius: 8px;
+  border: none;
+  background: var(--primaria);
+  color: white;
+  font-weight: 700;
+  font-size: .82rem;
+  cursor: pointer;
+  transition: background .15s, transform .1s;
+  text-align: center;
+  font-family: inherit;
+}
+.kanban-quick-btn:hover { background: var(--primaria-escura); }
+.kanban-quick-btn:active { transform: scale(.97); }
+.kanban-quick-btn.loading { opacity: .6; pointer-events: none; }
