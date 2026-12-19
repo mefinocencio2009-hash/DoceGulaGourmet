@@ -5,6 +5,13 @@
     "type": "module",
     "main": "src/server.js",
     "scripts": {
+    "reset": "node scripts/clean-all-test-data.js && node scripts/seed-cardapio-real.js",
+    "predeploy": "node scripts/pre-deploy-check.js",
+    "clean:all": "node scripts/clean-all-test-data.js",
+    "backup": "node scripts/backup-db.js",
+    "seed:cardapio": "node scripts/seed-cardapio-real.js",
+    "clean:produtos": "node scripts/limpar-produtos.js",
+    "clean:orders": "node scripts/clean-old-orders.js",
     "seed:real": "node scripts/seed-real.js",
         "dev": "nodemon src/server.js",
         "start": "node src/server.js",

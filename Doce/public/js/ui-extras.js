@@ -62,8 +62,8 @@ function renderProdutoCard(p) {
   return '<div class="produto-card" data-produto-id="' + p.id + '">' +
     '<div class="produto-img" ' + img + '>' + badges + placeholder + '</div>' +
     '<div class="produto-body">' +
-    '<h3>' + p.nome + '</h3>' +
-    '<p class="produto-desc">' + (p.descricao || '') + '</p>' +
+    '<h3>' + esc(p.nome) + '</h3>' +
+    '<p class="produto-desc">' + esc(p.descricao || '') + '</p>' +
     '<div class="produto-footer">' +
     '<strong class="produto-preco">R$ ' + Number(p.preco).toFixed(2).replace('.', ',') + '</strong>' +
     btn + '</div></div></div>';
@@ -78,6 +78,7 @@ function bindProdutoCards(container) {
       const id = Number(addBtn.dataset.add);
       const prod = produtosCache[id];
       if (!prod) return;
+      if (prod.addons_count > 0) { abrirProdutoModal(prod); return; }
       const card = addBtn.closest('.produto-card');
       const img = card ? card.querySelector('.produto-img') : null;
       if (typeof flyToCartFrom === 'function') flyToCartFrom(img, prod.imagem_url);
@@ -99,16 +100,26 @@ function bindProdutoCards(container) {
 
 let _pmProduto = null;
 let _pmQtd = 1;
+let _pmAddons = [];
 
-function abrirProdutoModal(produto) {
+async function abrirProdutoModal(produto) {
   _pmProduto = produto;
   _pmQtd = 1;
+  _pmAddons = [];
   const modal = document.getElementById('produto-modal');
   if (!modal) return;
+
+  if (produto.addons_count > 0) {
+    try {
+      const data = await apiFetch('/produtos/' + produto.id + '/addons');
+      _pmAddons = data.addons || [];
+    } catch (e) { _pmAddons = []; }
+  }
+
   document.getElementById('pm-nome').textContent = produto.nome;
   document.getElementById('pm-desc').textContent = produto.descricao || 'Sem descricao disponivel.';
-  document.getElementById('pm-preco-valor').textContent = 'R$ ' + Number(produto.preco).toFixed(2).replace('.', ',');
   document.getElementById('pm-qtd-valor').textContent = '1';
+
   const imgDiv = document.getElementById('pm-img');
   if (produto.imagem_url) {
     imgDiv.style.backgroundImage = 'url(' + produto.imagem_url + ')';
@@ -117,6 +128,9 @@ function abrirProdutoModal(produto) {
     imgDiv.style.backgroundImage = '';
     imgDiv.innerHTML = '<span class="produto-img-placeholder">DG</span>';
   }
+
+  renderModalAddons();
+
   const esgotado = document.getElementById('pm-esgotado');
   const btnAdd = document.getElementById('pm-btn-add');
   if (produto.estoque === 0) {
@@ -126,9 +140,46 @@ function abrirProdutoModal(produto) {
   } else {
     esgotado.classList.add('hidden');
     btnAdd.disabled = false;
-    btnAdd.textContent = 'Adicionar ao carrinho';
   }
+
+  atualizarPrecoModal();
   modal.classList.remove('hidden');
+}
+
+function renderModalAddons() {
+  const section = document.getElementById('pm-addons');
+  if (!section) return;
+  if (!_pmAddons || _pmAddons.length === 0) {
+    section.classList.add('hidden');
+    section.innerHTML = '';
+    return;
+  }
+  section.classList.remove('hidden');
+  section.innerHTML = '<h4>Adicionais</h4>' + _pmAddons.map(a => {
+    const precoTxt = Number(a.preco) > 0 ? '+ R$ ' + Number(a.preco).toFixed(2).replace('.', ',') : 'gr\u00e1tis';
+    return '<label class="pm-addon-item">' +
+      '<input type="checkbox" data-addon-id="' + a.id + '" data-addon-preco="' + a.preco + '">' +
+      '<span class="pm-addon-nome">' + esc(a.nome) + '</span>' +
+      '<span class="pm-addon-preco">' + precoTxt + '</span>' +
+      '</label>';
+  }).join('');
+  section.querySelectorAll('input[data-addon-id]').forEach(cb => {
+    cb.addEventListener('change', atualizarPrecoModal);
+  });
+}
+
+function atualizarPrecoModal() {
+  if (!_pmProduto) return;
+  const addonsSelected = Array.from(document.querySelectorAll('#pm-addons input[data-addon-id]:checked'));
+  const addonTotal = addonsSelected.reduce((s, cb) => s + Number(cb.dataset.addonPreco), 0);
+  const precoUnit = _pmProduto.preco + addonTotal;
+  const total = precoUnit * _pmQtd;
+  const precoEl = document.getElementById('pm-preco-valor');
+  if (precoEl) precoEl.textContent = 'R$ ' + total.toFixed(2).replace('.', ',');
+  const btn = document.getElementById('pm-btn-add');
+  if (btn && !btn.disabled) {
+    btn.textContent = 'Adicionar \u00b7 R$ ' + total.toFixed(2).replace('.', ',');
+  }
 }
 
 function fecharProdutoModal() {
@@ -136,6 +187,7 @@ function fecharProdutoModal() {
   if (modal) modal.classList.add('hidden');
   _pmProduto = null;
   _pmQtd = 1;
+  _pmAddons = [];
 }
 
 function pmAumentar() {
@@ -143,6 +195,7 @@ function pmAumentar() {
   if (_pmQtd < _pmProduto.estoque) {
     _pmQtd++;
     document.getElementById('pm-qtd-valor').textContent = _pmQtd;
+    atualizarPrecoModal();
   }
 }
 
@@ -150,19 +203,25 @@ function pmDiminuir() {
   if (_pmQtd > 1) {
     _pmQtd--;
     document.getElementById('pm-qtd-valor').textContent = _pmQtd;
+    atualizarPrecoModal();
   }
 }
 
 function pmAdicionar() {
   if (!_pmProduto) return;
+  const addonsSelected = Array.from(document.querySelectorAll('#pm-addons input[data-addon-id]:checked'));
+  const addons = addonsSelected.map(cb => {
+    const id = Number(cb.dataset.addonId);
+    return _pmAddons.find(a => a.id === id);
+  }).filter(Boolean);
   const qtd = _pmQtd;
   const prod = _pmProduto;
-  carrinho.adicionar(prod, qtd);
-  toast(prod.nome + ' x' + qtd + ' adicionado!');
+  carrinho.adicionar(prod, qtd, addons);
+  const addonTxt = addons.length > 0 ? ' (+' + addons.length + ' adicional' + (addons.length > 1 ? 'is' : '') + ')' : '';
+  toast(prod.nome + (qtd > 1 ? ' x' + qtd : '') + addonTxt + ' adicionado!');
   bounceCounter();
   fecharProdutoModal();
 }
-
 function flyToCartFrom(sourceEl, imgUrl) {
   if (window.innerWidth < 640) return;
   const cart = document.getElementById('btn-carrinho');

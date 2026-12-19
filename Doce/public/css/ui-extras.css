@@ -379,3 +379,52 @@
 }
 .eta-num { font-family: Fraunces, serif; font-size: 2rem; font-weight: 900; color: #C9184A; line-height: 1; margin-bottom: .35rem; }
 .eta-label { font-size: .9rem; color: #8A6F68; font-weight: 600; }
+/* === MODAL PRODUTO: ADICIONAIS === */
+.pm-addons { padding-top: 1rem; margin-top: .5rem; border-top: 1px solid rgba(46, 26, 22, 0.08); }
+.pm-addons h4 { font-size: .78rem; font-weight: 700; color: #2E1A16; margin-bottom: .5rem; text-transform: uppercase; letter-spacing: .05em; }
+.pm-addon-item { display: flex; align-items: center; gap: .6rem; padding: .55rem .25rem; cursor: pointer; font-size: .92rem; border-bottom: 1px solid rgba(46, 26, 22, 0.04); }
+.pm-addon-item:last-child { border-bottom: none; }
+.pm-addon-item input { accent-color: #C9184A; cursor: pointer; width: 18px; height: 18px; }
+.pm-addon-nome { flex: 1; color: #2E1A16; }
+.pm-addon-preco { font-weight: 700; color: #E8892F; font-size: .85rem; white-space: nowrap; }
+
+/* Carrinho: linha de adicionais do item */
+.item-addons { font-size: .78rem; color: #8A6F68; margin-bottom: .35rem; line-height: 1.3; }
+/* === EMAIL GATE (checkout) === */
+.email-gate { padding: 2rem 0; }
+.email-gate-card {
+  max-width: 500px; margin: 0 auto;
+  background: white; border-radius: 16px;
+  padding: 2rem; text-align: center;
+  box-shadow: 0 4px 16px rgba(46, 26, 22, 0.08);
+  border-left: 4px solid #FFC43D;
+}
+.email-gate-card h2 {
+  font-family: Fraunces, serif; font-size: 1.5rem;
+  color: #2E1A16; margin-bottom: .75rem;
+}
+.email-gate-card p {
+  color: #8A6F68; font-size: .95rem;
+  line-height: 1.5; margin-bottom: .5rem;
+}
+.email-gate-dica {
+  font-size: .85rem !important;
+  background: rgba(255, 196, 61, 0.15);
+  padding: .75rem 1rem;
+  border-radius: 10px;
+  margin: 1rem 0 1.25rem !important;
+}
+.email-gate-actions {
+  display: flex; gap: .75rem;
+  justify-content: center; flex-wrap: wrap;
+  margin-top: 1.25rem;
+}
+.email-gate-debug {
+  margin-top: 1.5rem; padding: .75rem;
+  background: #FFF7EF; border-radius: 8px;
+  font-size: .85rem; color: #666;
+}
+.email-gate-debug a {
+  color: #C9184A; font-weight: 700;
+  text-decoration: underline;
+}

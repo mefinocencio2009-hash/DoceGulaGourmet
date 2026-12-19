@@ -1,7 +1,7 @@
 {
-  "name": "Doce Gula — Lanches e Doces",
+  "name": "Doce Gula Gourmet \u2014 Lanches, Pizzas e Doces",
   "short_name": "Doce Gula",
-  "description": "Bateu a gula? A gente resolve. Lanches, doces e bebidas artesanais.",
+  "description": "Irresist\u00edvel do come\u00e7o ao fim. Lanches artesanais, pizzas, past\u00e9is, a\u00e7a\u00ed e sobremesas.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#FFF7EF",
@@ -14,7 +14,7 @@
   ],
   "categories": ["food", "shopping"],
   "shortcuts": [
-    { "name": "Cardápio", "url": "/", "description": "Ver cardápio" },
+    { "name": "Card\u00e1pio", "url": "/", "description": "Ver card\u00e1pio" },
     { "name": "Meus pedidos", "url": "/conta.html", "description": "Acompanhar pedidos" }
   ]
 }

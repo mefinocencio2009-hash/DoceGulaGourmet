@@ -1,0 +1,150 @@
+/* === LOGO OFICIAL - DOCE GULA GOURMET === */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  line-height: 1;
+  letter-spacing: 0;
+  text-decoration: none;
+}
+.logo-hat {
+  width: 42px;
+  height: 42px;
+  color: var(--primaria, #C9184A);
+  flex-shrink: 0;
+}
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.logo-nome {
+  font-family: 'Pacifico', 'Brush Script MT', cursive;
+  font-size: 1.42rem;
+  font-weight: 400;
+  color: var(--primaria, #C9184A);
+  line-height: 1;
+  letter-spacing: 0;
+}
+.logo-sub {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: .58rem;
+  font-weight: 700;
+  letter-spacing: .42em;
+  color: var(--texto, #2E1A16);
+  text-transform: uppercase;
+  margin-left: 2px;
+}
+
+@media (max-width: 640px) {
+  .site-header .logo { gap: .45rem; }
+  .site-header .logo-hat { width: 32px; height: 32px; }
+  .site-header .logo-nome { font-size: 1.08rem; }
+  .site-header .logo-sub { font-size: .48rem; letter-spacing: .28em; }
+}
+
+/* Footer (fundo escuro) */
+.site-footer .logo { display: inline-flex; margin-bottom: .6rem; }
+.site-footer .logo-hat { color: #FFC43D; }
+.site-footer .logo-nome { color: #FFF7EF; }
+.site-footer .logo-sub { color: #FFC43D; }
+
+/* Sidebar admin */
+.sidebar-logo { display: flex; align-items: center; gap: .55rem; }
+.sidebar-logo .logo-hat { width: 34px; height: 34px; color: var(--acento, #FFC43D); }
+.sidebar-logo .logo-text { margin-left: 0; text-transform: none; letter-spacing: 0; }
+.sidebar-logo .logo-nome {
+  font-family: 'Pacifico', cursive;
+  font-size: 1.02rem;
+  color: #FFF7EF;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  margin-left: 0;
+}
+.sidebar-logo .logo-sub {
+  font-size: .46rem;
+  letter-spacing: .3em;
+  color: var(--acento, #FFC43D);
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-left: 0;
+}
+.sidebar-logo .admin-tag {
+  font-size: .58rem;
+  color: rgba(255, 255, 255, .5);
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  margin-left: .25rem;
+}
+
+/* Login admin */
+.login-logo .logo-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: inherit;
+  color: inherit;
+}
+.login-logo .logo-hat { width: 46px; height: 46px; color: var(--primaria, #C9184A); }
+.login-logo .logo-text { text-transform: none; letter-spacing: 0; margin-left: 0; }
+.login-logo .logo-nome {
+  font-family: 'Pacifico', cursive;
+  font-size: 1.55rem;
+  color: var(--primaria, #C9184A);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  margin-left: 0;
+}
+.login-logo .logo-sub {
+  font-size: .54rem;
+  letter-spacing: .34em;
+  color: var(--texto-sec, #6E6E73);
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-left: 0;
+}
+.login-logo .admin-tag {
+  display: block;
+  margin-top: .65rem;
+  font-size: .66rem;
+  color: var(--texto-sec, #6E6E73);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Modo cozinha */
+.cz-logo-lockup { display: flex; align-items: center; gap: .5rem; }
+.cz-logo-lockup .logo-hat { width: 32px; height: 32px; color: var(--acento, #FFC43D); }
+.cz-logo-lockup .logo-text { margin-left: 0; text-transform: none; letter-spacing: 0; }
+.cz-logo-lockup .logo-nome {
+  font-family: 'Pacifico', cursive;
+  font-size: 1.02rem;
+  color: #FFF7EF;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  margin-left: 0;
+}
+.cz-logo-lockup .logo-sub {
+  font-size: .46rem;
+  letter-spacing: .3em;
+  color: var(--acento, #FFC43D);
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-left: 0;
+}
+.cz-logo-lockup .cz-tag {
+  font-size: .66rem;
+  color: var(--texto-sec, #A69690);
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  font-weight: 600;
+  margin-left: .3rem;
+}

@@ -61,23 +61,34 @@ function guardAdmin() {
   return true;
 }
 
+const NAV_ICONS = {
+  dashboard: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>',
+  pedidos: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></svg>',
+  cozinha: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><path d="M6 17h12"/></svg>',
+  produtos: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 9.4 7.55 4.24"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>',
+  categorias: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r="1.5" fill="currentColor"/></svg>',
+  cupons: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/><path d="M19 5 5 19"/></svg>',
+  entregas: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+  config: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></svg>',
+  conta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>'
+};
 function renderSidebar(ativo) {
   const el = document.getElementById('sidebar');
   if (!el) { console.error('[renderSidebar] #sidebar nao existe no HTML'); return; }
   const links = [
-    { href: '/admin/', label: 'Dashboard', icon: 'D', key: 'dashboard' },
-    { href: '/admin/pedidos.html', label: 'Pedidos', icon: 'P', key: 'pedidos' },
-    { href: '/admin/cozinha.html', label: 'Modo cozinha', icon: 'K', key: 'cozinha' },
-    { href: '/admin/produtos.html', label: 'Produtos', icon: 'X', key: 'produtos' },
-    { href: '/admin/categorias.html', label: 'Categorias', icon: 'C', key: 'categorias' },
-    { href: '/admin/cupons.html', label: 'Cupons', icon: '%', key: 'cupons' },
-    { href: '/admin/entregas.html', label: 'Bairros', icon: 'B', key: 'entregas' },
-    { href: '/admin/configuracoes.html', label: 'Configura\u00e7\u00f5es', icon: 'G', key: 'config' },
-    { href: '/admin/conta.html', label: 'Minha conta', icon: 'A', key: 'conta' }
+    { href: '/admin/', label: 'Dashboard', icon: NAV_ICONS.dashboard, key: 'dashboard' },
+    { href: '/admin/pedidos.html', label: 'Pedidos', icon: NAV_ICONS.pedidos, key: 'pedidos' },
+    { href: '/admin/cozinha.html', label: 'Modo cozinha', icon: NAV_ICONS.cozinha, key: 'cozinha' },
+    { href: '/admin/produtos.html', label: 'Produtos', icon: NAV_ICONS.produtos, key: 'produtos' },
+    { href: '/admin/categorias.html', label: 'Categorias', icon: NAV_ICONS.categorias, key: 'categorias' },
+    { href: '/admin/cupons.html', label: 'Cupons', icon: NAV_ICONS.cupons, key: 'cupons' },
+    { href: '/admin/entregas.html', label: 'Bairros', icon: NAV_ICONS.entregas, key: 'entregas' },
+    { href: '/admin/configuracoes.html', label: 'Configura\u00e7\u00f5es', icon: NAV_ICONS.config, key: 'config' },
+    { href: '/admin/conta.html', label: 'Minha conta', icon: NAV_ICONS.conta, key: 'conta' }
   ];
   const user = getUsuario();
   el.innerHTML =
-    '<div class="sidebar-logo">Doce Gula <span>admin</span></div>' +
+    '<div class="sidebar-logo"><svg class="logo-hat" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(-12 54 47)"><path d="M32 62 C20 62 14 50 22 42 C14 34 18 20 32 22 C34 10 48 6 56 12 C62 4 76 8 78 22 C90 22 94 36 86 44 C94 52 86 62 68 62 Z"/><path d="M36 62 L36 84 C36 88 39 90 43 90 L57 90 C61 90 64 88 64 84 L64 62"/><path d="M36 72 L64 72" stroke-width="2.5"/></g></svg><span class="logo-text"><span class="logo-nome">Doce Gula</span><span class="logo-sub">Gourmet</span></span><span class="admin-tag">admin</span></div>' +
     '<nav class="sidebar-nav">' +
     links.map(function(l) {
       const cls = l.key === ativo ? 'active' : '';

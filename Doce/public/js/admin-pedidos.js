@@ -136,9 +136,9 @@ function renderKanban() {
 
 function renderCard(p) {
   const cls = classeTempo(p.criado_em, p.status);
-  return '<div class="kanban-card" draggable="true" data-id="' + p.id + '">' +
+  return '<div class="kanban-card tempo-' + classeTempo(p.criado_em, p.status) + '" draggable="true" data-id="' + p.id + '">' +
     '<div class="kanban-card-top"><span class="kanban-card-id">#' + p.id + '</span><span class="kanban-card-tempo ' + cls + '">' + tempoDesde(p.criado_em) + '</span></div>' +
-    '<div class="kanban-card-cliente">' + (p.cliente_nome || 'Cliente') + '</div>' +
+    '<div class="kanban-card-cliente">' + esc(p.cliente_nome || 'Cliente') + '</div>' +
     '<div class="kanban-card-valor">' + fmtPreco(p.total) + '</div>' +
     '<div class="kanban-card-itens">' + (p.tipo_entrega === 'retirada' ? 'Retirada' : 'Entrega') + ' - ' + p.forma_pagamento + '</div>' +
     '</div>';
@@ -210,7 +210,7 @@ async function abrirModal(id) {
     const data = await adminFetch('/pedidos/' + id);
     const p = data.pedido;
     document.getElementById('modal-titulo').textContent = 'Pedido #' + p.id;
-    const itensHtml = p.itens.map(i => '<div style="display:flex;justify-content:space-between;padding:.4rem 0;font-size:.9rem"><span>' + i.quantidade + 'x ' + i.produto_nome + '</span><strong>' + fmtPreco(i.subtotal) + '</strong></div>').join('');
+    const itensHtml = p.itens.map(i => { const ad = (i.addons && i.addons.length > 0) ? '<div style="padding-left:1rem;font-size:.78rem;color:#8A6F68">+' + i.addons.map(a => a.addon_nome).join(', +') + '</div>' : ''; const obs = i.observacao ? '<div style="padding-left:1rem;font-size:.78rem;color:#8A6F68;font-style:italic">Obs: ' + i.observacao + '</div>' : ''; return '<div style="display:flex;justify-content:space-between;padding:.4rem 0;font-size:.9rem"><span>' + i.quantidade + 'x ' + i.produto_nome + '</span><strong>' + fmtPreco(i.subtotal) + '</strong></div>' + ad + obs; }).join('');
     const endereco = p.tipo_entrega === 'entrega' ?
       '<p style="margin:.5rem 0"><strong>Endereco:</strong><br>' + (p.endereco_rua || '') + ', ' + (p.endereco_numero || '') + (p.endereco_complemento ? ' - ' + p.endereco_complemento : '') + '<br>' + (p.endereco_bairro || '') + ' - ' + (p.endereco_cidade || '') + '<br>CEP: ' + (p.endereco_cep || '') + '</p>' :
       '<p style="margin:.5rem 0"><strong>Retirada na loja</strong></p>';
@@ -220,7 +220,7 @@ async function abrirModal(id) {
       '<p><strong>Status:</strong> ' + p.status + '</p>' +
       '<p><strong>Pagamento:</strong> ' + p.forma_pagamento + '</p>' +
       endereco +
-      (p.observacao ? '<p style="margin:.5rem 0"><strong>Obs:</strong> ' + p.observacao + '</p>' : '') +
+      (p.observacao ? '<p style="margin:.5rem 0"><strong>Obs:</strong> ' + esc(p.observacao) + '</p>' : '') +
       '<hr style="margin:1rem 0;border:none;border-top:1px solid #eee">' +
       itensHtml +
       '<hr style="margin:1rem 0;border:none;border-top:1px solid #eee">' +

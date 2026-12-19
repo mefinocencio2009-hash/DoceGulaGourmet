@@ -155,17 +155,40 @@ document.addEventListener('DOMContentLoaded', () => {
       if (id) {
         await adminFetch('/produtos/' + id, { method: 'PUT', body: form });
         toast('Produto atualizado');
+        fecharFormulario();
+        await carregarTudo();
       } else {
-        await adminFetch('/produtos', { method: 'POST', body: form });
-        toast('Produto criado');
+        const created = await adminFetch('/produtos', { method: 'POST', body: form });
+        document.getElementById('form-id').value = created.produto.id;
+        document.getElementById('form-titulo').textContent = 'Editar produto';
+        toast('Produto criado! Agora adicione adicionais abaixo se quiser.');
+        await carregarAddonsAdmin(created.produto.id);
+        await carregarTudo();
       }
-      fecharFormulario();
-      await carregarTudo();
     } catch (err) {
       toast(err.message, 'erro');
       setLoading(btn, false);
     }
   });
+
+  const addonBtn = document.getElementById('addon-new-btn');
+  if (addonBtn) {
+    addonBtn.addEventListener('click', async () => {
+      const pid = document.getElementById('form-id').value;
+      const nome = document.getElementById('addon-new-nome').value.trim();
+      const preco = document.getElementById('addon-new-preco').value;
+      if (!pid) return toast('Salve o produto primeiro', 'erro');
+      if (!nome) return toast('Nome do adicional obrigatorio', 'erro');
+      if (preco === '' || isNaN(Number(preco))) return toast('Preco invalido', 'erro');
+      try {
+        await adicionarAddon(pid, nome, preco);
+        document.getElementById('addon-new-nome').value = '';
+        document.getElementById('addon-new-preco').value = '';
+        await carregarAddonsAdmin(pid);
+        toast('Adicional adicionado');
+      } catch (e) { toast(e.message, 'erro'); }
+    });
+  }
 
   document.getElementById('form-imagem').addEventListener('change', (e) => {
     const file = e.target.files[0];
@@ -177,3 +200,49 @@ document.addEventListener('DOMContentLoaded', () => {
 
   carregarTudo();
 });
+async function carregarAddonsAdmin(produtoId) {
+  const section = document.getElementById('addons-section');
+  const list = document.getElementById('addons-list');
+  if (!section || !list) return;
+  if (!produtoId) { section.classList.add('hidden'); list.innerHTML = ''; return; }
+  section.classList.remove('hidden');
+  try {
+    const data = await adminFetch('/produtos/' + produtoId + '/addons/admin');
+    const addons = data.addons || [];
+    if (addons.length === 0) {
+      list.innerHTML = '<p style="font-size:.82rem;color:#6E6E73;margin-bottom:.5rem">Nenhum adicional cadastrado ainda.</p>';
+      return;
+    }
+    list.innerHTML = addons.map(a =>
+      '<div class="addon-item-admin ' + (a.ativo ? '' : 'inativo') + '" data-addon-id="' + a.id + '">' +
+      '<span class="nome">' + a.nome + '</span>' +
+      '<span class="preco">R$ ' + Number(a.preco).toFixed(2).replace('.', ',') + '</span>' +
+      '<button type="button" class="btn-mini" data-addon-toggle="' + a.id + '">' + (a.ativo ? 'Desativar' : 'Ativar') + '</button>' +
+      '<button type="button" class="btn-mini btn-mini-danger" data-addon-delete="' + a.id + '">Excluir</button>' +
+      '</div>'
+    ).join('');
+    list.querySelectorAll('[data-addon-toggle]').forEach(btn => btn.addEventListener('click', async () => {
+      try {
+        await adminFetch('/addons/' + btn.dataset.addonToggle + '/ativo', { method: 'PATCH' });
+        await carregarAddonsAdmin(produtoId);
+      } catch (e) { toast(e.message, 'erro'); }
+    }));
+    list.querySelectorAll('[data-addon-delete]').forEach(btn => btn.addEventListener('click', async () => {
+      if (!confirm('Excluir este adicional?')) return;
+      try {
+        await adminFetch('/addons/' + btn.dataset.addonDelete, { method: 'DELETE' });
+        toast('Adicional removido');
+        await carregarAddonsAdmin(produtoId);
+      } catch (e) { toast(e.message, 'erro'); }
+    }));
+  } catch (e) {
+    list.innerHTML = '<p style="font-size:.82rem;color:#D64545">' + e.message + '</p>';
+  }
+}
+
+async function adicionarAddon(produtoId, nome, preco) {
+  await adminFetch('/produtos/' + produtoId + '/addons', {
+    method: 'POST',
+    body: { nome, preco: Number(preco) }
+  });
+}

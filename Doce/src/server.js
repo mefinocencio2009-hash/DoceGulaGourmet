@@ -17,6 +17,7 @@ import addressRoutes from './routes/addresses.js';
 import couponRoutes from './routes/coupons.js';
 import loyaltyRoutes from './routes/loyalty.js';
 import configRoutes from './routes/config.js';
+import addonRoutes from './routes/addons.js';
 import deliveryZoneRoutes from './routes/deliveryZones.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -24,7 +25,7 @@ const __dirname = dirname(__filename);
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-app.set('trust proxy', 1);
+if (process.env.NODE_ENV === 'production') app.set('trust proxy', 1);
 
 app.use(helmet({
   contentSecurityPolicy: {
@@ -38,7 +39,10 @@ app.use(helmet({
       objectSrc: ["'none'"],
       frameAncestors: ["'none'"]
     }
-  }
+  },
+  strictTransportSecurity: process.env.NODE_ENV === 'production'
+    ? { maxAge: 15552000, includeSubDomains: true, preload: false }
+    : false
 }));
 app.use(cors({ origin: process.env.NODE_ENV === 'production' ? ['https://docegula.com.br'] : true, credentials: true }));
 app.use(express.json({ limit: '1mb' }));
@@ -54,6 +58,7 @@ app.use('/api/enderecos', addressRoutes);
 app.use('/api/cupons', couponRoutes);
 app.use('/api/fidelidade', loyaltyRoutes);
 app.use('/api/config', configRoutes);
+app.use('/api/addons', addonRoutes);
 app.use('/api/entregas', deliveryZoneRoutes);
 
 app.use(express.static(join(__dirname, '..', 'public')));

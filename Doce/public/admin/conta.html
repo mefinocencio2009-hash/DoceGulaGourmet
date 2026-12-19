@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Minha conta - Doce Gula Admin</title>
+  <title>Minha conta - Doce Gula Gourmet | Admin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Inter:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/admin.css">
+  <link rel="stylesheet" href="/css/logo.css">
 </head>
 <body>
+  <script src="/js/sanitize.js"></script>
   <div class="admin-layout">
     <aside id="sidebar"></aside>
     <main class="admin-main">
@@ -21,6 +23,16 @@
         <div class="chart-card" style="margin-bottom:1.5rem">
           <h2>Dados do perfil</h2>
           <div id="perfil-info" style="margin-top:1rem"></div>
+        </div>
+
+        <div class="chart-card" style="margin-bottom:1.5rem">
+          <h2>Alterar e-mail</h2>
+          <p style="font-size:.9rem;color:#6E6E73;margin-bottom:1rem">Usado para login. Ao trocar, voc&ecirc; ser&aacute; desconectado.</p>
+          <form class="form-admin" id="form-email">
+            <label>E-mail novo <input type="email" id="email-novo" required autocomplete="email"></label>
+            <label>Senha atual <input type="password" id="email-senha" required autocomplete="current-password"></label>
+            <button type="submit" class="btn-admin btn-admin-primary btn-block">Alterar e-mail</button>
+          </form>
         </div>
 
         <div class="chart-card">

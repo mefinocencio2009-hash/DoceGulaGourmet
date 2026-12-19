@@ -4,6 +4,7 @@ const VERSAO = 'docegula-v1';
 const ASSETS_PRECACHE = [
   '/',
   '/css/style.css',
+  '/css/logo.css',
   '/js/api.js',
   '/js/carrinho.js',
   '/js/app.js',

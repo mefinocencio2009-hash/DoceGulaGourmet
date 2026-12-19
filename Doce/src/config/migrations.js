@@ -38,6 +38,27 @@ export function runMigrations(db) {
     console.log('Migration: tabela settings criada com defaults');
   }
 
+  if (!tables.includes('product_addons')) {
+    db.exec("CREATE TABLE product_addons (" +
+      "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+      "product_id INTEGER NOT NULL, " +
+      "nome TEXT NOT NULL, " +
+      "preco REAL NOT NULL DEFAULT 0 CHECK(preco >= 0), " +
+      "ativo INTEGER NOT NULL DEFAULT 1, " +
+      "ordem INTEGER NOT NULL DEFAULT 0, " +
+      "FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE)");
+    console.log('Migration: tabela product_addons criada');
+  }
+  if (!tables.includes('order_item_addons')) {
+    db.exec("CREATE TABLE order_item_addons (" +
+      "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+      "order_item_id INTEGER NOT NULL, " +
+      "addon_nome TEXT NOT NULL, " +
+      "preco_unitario REAL NOT NULL DEFAULT 0, " +
+      "FOREIGN KEY (order_item_id) REFERENCES order_items(id) ON DELETE CASCADE)");
+    console.log('Migration: tabela order_item_addons criada');
+  }
+
   if (!tables.includes('delivery_zones')) {
     db.exec("CREATE TABLE delivery_zones (" +
       "id INTEGER PRIMARY KEY AUTOINCREMENT, " +

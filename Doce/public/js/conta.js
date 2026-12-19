@@ -72,8 +72,16 @@ async function pedirNovamente(id) {
       if (!it.produto_id) continue;
       try {
         const prod = await apiFetch('/produtos/' + it.produto_id);
-        if (prod.produto.estoque >= it.quantidade) carrinho.adicionar(prod.produto, it.quantidade);
-        else toast('Estoque insuficiente para ' + it.produto_nome, 'erro');
+        if (prod.produto.estoque >= it.quantidade) {
+          const addonsToApply = [];
+          if (it.addons && it.addons.length > 0 && prod.produto.addons) {
+            for (const snap of it.addons) {
+              const match = prod.produto.addons.find(a => a.nome === snap.addon_nome);
+              if (match) addonsToApply.push(match);
+            }
+          }
+          carrinho.adicionar(prod.produto, it.quantidade, addonsToApply);
+        } else toast('Estoque insuficiente para ' + it.produto_nome, 'erro');
       } catch { toast('Produto ' + it.produto_nome + ' indisponível', 'erro'); }
     }
     toast('Carrinho recriado! Revise e finalize.');
@@ -102,7 +110,7 @@ async function carregarFidelidade() {
     }
     cont.innerHTML = data.cupons.map(c =>
       '<div class="fid-cupom-card">' +
-      '<div><strong>' + c.cupom_codigo + '</strong>' +
+      '<div><strong>' + esc(c.cupom_codigo) + '</strong>' +
       '<small>Cupom de R$ ' + c.valor.toFixed(2).replace('.', ',') + ' (mínimo R$ ' + c.minimo_compra.toFixed(2).replace('.', ',') + ') · conquistado em ' + new Date(c.criado_em).toLocaleDateString('pt-BR') + '</small></div>' +
       '<span class="badge-status ' + (c.ativo ? 'badge-ativo' : 'badge-inativo') + '" style="padding:.3rem .7rem;border-radius:999px;font-size:.75rem;font-weight:600;background:' + (c.ativo ? '#D9F2E4;color:#2FA36B' : '#F5E5E5;color:#D64545') + '">' + (c.ativo ? 'Ativo' : 'Inativo') + '</span>' +
       '</div>'
@@ -117,7 +125,7 @@ async function carregarEnderecos() {
     if (data.enderecos.length === 0) { lista.innerHTML = '<p class="pedido-vazio">Nenhum endereço salvo.</p>'; return; }
     lista.innerHTML = data.enderecos.map(e =>
       '<div class="endereco-card">' +
-      '<div class="info"><strong>' + e.rua + ', ' + e.numero + (e.padrao ? '<span class="badge-padrao">Padrão</span>' : '') + '</strong>' +
+      '<div class="info"><strong>' + esc(e.rua) + ', ' + esc(e.numero) + (e.padrao ? '<span class="badge-padrao">Padrão</span>' : '') + '</strong>' +
       '<p>' + (e.complemento || '') + (e.complemento ? ' - ' : '') + e.bairro + ', ' + e.cidade + ' - CEP ' + e.cep + '</p></div>' +
       '<div class="acoes">' +
       (e.padrao ? '' : '<button class="btn-mini" onclick="definirPadrao(' + e.id + ')">Tornar padrão</button>') +

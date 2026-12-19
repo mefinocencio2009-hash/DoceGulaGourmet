@@ -84,7 +84,7 @@ export function templateEmail({ titulo, mensagem, botaoTexto, botaoUrl, rodape }
     '<!DOCTYPE html><html><body style="margin:0;padding:0;background:#FFF7EF;font-family:Arial,sans-serif">',
     '<div style="max-width:560px;margin:2rem auto;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.08)">',
     '<div style="background:' + cor + ';padding:2rem;text-align:center;color:#fff">',
-    '<h1 style="margin:0;font-family:Georgia,serif;font-size:2rem">Doce Gula</h1>',
+    '<h1 style="margin:0;font-family:Georgia,serif;font-size:2rem">Doce Gula Gourmet</h1>',
     '</div>',
     '<div style="padding:2rem">',
     '<h2 style="margin:0 0 1rem;color:#2E1A16;font-size:1.4rem">' + titulo + '</h2>',
@@ -93,7 +93,7 @@ export function templateEmail({ titulo, mensagem, botaoTexto, botaoUrl, rodape }
     botaoUrl ? '<p style="color:#999;font-size:.85rem;text-align:center;margin:0">Se o botao nao funcionar, copie este link: <br><a href="' + botaoUrl + '" style="color:' + cor + ';word-break:break-all">' + botaoUrl + '</a></p>' : '',
     '</div>',
     '<div style="background:#FFF7EF;padding:1.5rem;text-align:center;color:#999;font-size:.85rem">',
-    '<p style="margin:0">' + (rodape || 'Doce Gula - Lanches e Doces Artesanais') + '</p>',
+    '<p style="margin:0">' + (rodape || 'Doce Gula Gourmet \u2014 Irresist\u00edvel do come\u00e7o ao fim') + '</p>',
     '</div>',
     '</div></body></html>'
   ].join('');

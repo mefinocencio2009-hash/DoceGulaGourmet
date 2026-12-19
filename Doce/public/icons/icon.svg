@@ -1,5 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <rect width="512" height="512" rx="112" fill="#C9184A"/>
-  <circle cx="256" cy="256" r="180" fill="none" stroke="#FFC43D" stroke-width="18" opacity="0.4"/>
-  <text x="256" y="340" font-family="Georgia, serif" font-size="260" font-weight="900" text-anchor="middle" fill="#FFF7EF">DG</text>
+  <g transform="translate(256 256) scale(4.1) translate(-54 -47)" fill="none" stroke="#FFF7EF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-12 54 47)">
+      <path d="M32 62 C20 62 14 50 22 42 C14 34 18 20 32 22 C34 10 48 6 56 12 C62 4 76 8 78 22 C90 22 94 36 86 44 C94 52 86 62 68 62 Z"/>
+      <path d="M36 62 L36 84 C36 88 39 90 43 90 L57 90 C61 90 64 88 64 84 L64 62"/>
+      <path d="M36 72 L64 72" stroke-width="2.5"/>
+    </g>
+  </g>
 </svg>

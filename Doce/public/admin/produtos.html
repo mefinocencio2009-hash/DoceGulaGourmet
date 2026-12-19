@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Produtos - Doce Gula Admin</title>
+  <title>Produtos - Doce Gula Gourmet | Admin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Inter:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/admin.css">
+  <link rel="stylesheet" href="/css/logo.css">
 </head>
 <body>
+  <script src="/js/sanitize.js"></script>
   <div class="admin-layout">
     <aside id="sidebar"></aside>
     <main class="admin-main">
@@ -60,6 +62,16 @@
         <label style="flex-direction:row;align-items:center;gap:.5rem;font-weight:500">
           <input type="checkbox" id="form-ativo" checked style="width:auto"> Ativo no catalogo
         </label>
+        <div id="addons-section" class="addons-section hidden">
+          <h3>Adicionais</h3>
+          <div id="addons-list"></div>
+          <div class="addon-add-form">
+            <input type="text" id="addon-new-nome" placeholder="Nome (ex: Bacon extra)">
+            <input type="number" id="addon-new-preco" step="0.01" min="0" placeholder="R$ 0,00">
+            <button type="button" id="addon-new-btn">+ Adicionar</button>
+          </div>
+          <p class="addon-hint">Estes adicionais aparecem no modal do cliente para este produto.</p>
+        </div>
         <button type="submit" class="btn-admin btn-admin-primary btn-block">Salvar</button>
       </form>
     </div>

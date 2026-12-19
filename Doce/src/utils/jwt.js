@@ -8,6 +8,9 @@ const EXPIRES_IN = process.env.JWT_EXPIRES_IN || '15m';
 const REFRESH_DAYS = 7;
 
 if (!SECRET) throw new Error('JWT_SECRET nao definido no .env');
+if (process.env.NODE_ENV === 'production' && SECRET.length < 32) {
+  throw new Error('JWT_SECRET deve ter pelo menos 32 caracteres em producao');
+}
 
 export function gerarAccessToken(payload) {
   // jti: JWT ID unico. Garante que dois tokens gerados no mesmo segundo

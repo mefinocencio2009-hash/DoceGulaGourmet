@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import {
-  registrar, login, refresh, logout, me, trocarSenha,
+  registrar, login, refresh, logout, me, trocarSenha, trocarEmail,
   verificarEmail, reenviarVerificacao, esqueciSenha, resetarSenha
 } from '../controllers/authController.js';
 import { autenticar } from '../middleware/auth.js';
@@ -13,6 +13,7 @@ router.post('/refresh', refresh);
 router.post('/logout', logout);
 router.get('/me', autenticar, me);
 router.patch('/senha', autenticar, trocarSenha);
+router.patch('/email', autenticar, trocarEmail);
 
 // Novos
 router.post('/verificar-email', verificarEmail);

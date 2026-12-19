@@ -17,7 +17,7 @@ function renderEnderecos() {
   if (enderecosSalvos.length === 0) { cont.innerHTML = ''; return; }
   cont.innerHTML = enderecosSalvos.map(e =>
     '<div class="end-card" data-id="' + e.id + '" onclick="selecionarEndereco(' + e.id + ')">' +
-    '<strong>' + e.rua + ', ' + e.numero + (e.padrao ? ' (padrao)' : '') + '</strong>' +
+    '<strong>' + esc(e.rua) + ', ' + esc(e.numero) + (e.padrao ? ' (padrao)' : '') + '</strong>' +
     '<p>' + (e.complemento ? e.complemento + ' - ' : '') + e.bairro + ', ' + e.cidade + ' - ' + e.cep + '</p>' +
     '</div>'
   ).join('') + '<button type="button" class="end-card-novo" onclick="selecionarEndereco(null)">+ Usar novo Endereço</button>';
@@ -64,7 +64,7 @@ function renderizarResumo() {
   const itens = carrinho.itens();
   if (itens.length === 0) { location.href = '/'; return; }
   document.getElementById('resumo-itens').innerHTML = itens.map(i =>
-    '<div class="resumo-item"><span>' + i.quantidade + 'x ' + i.nome + '</span><strong>R$ ' + (i.preco * i.quantidade).toFixed(2).replace('.', ',') + '</strong></div>'
+    '<div class="resumo-item"><span>' + i.quantidade + 'x ' + esc(i.nome) + '</span><strong>R$ ' + (i.preco * i.quantidade).toFixed(2).replace('.', ',') + '</strong></div>'
   ).join('');
   const subtotal = carrinho.total();
   const tipo = document.querySelector('input[name="tipo_entrega"]:checked').value;
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('btn-confirmar').addEventListener('click', async () => {
     const tipo = document.querySelector('input[name="tipo_entrega"]:checked').value;
     const forma = document.querySelector('input[name="forma_pagamento"]:checked').value;
-    const itens = carrinho.itens().map(i => ({ produto_id: i.produto_id, quantidade: i.quantidade, observacao: i.observacao || '' }));
+    const itens = carrinho.itens().map(i => ({ produto_id: i.produto_id, quantidade: i.quantidade, observacao: i.observacao || '', addons: (i.addons || []).map(a => a.id) }));
     const body = { itens, tipo_entrega: tipo, forma_pagamento: forma, observacao: document.getElementById('observacao').value.trim() || null };
     if (cupomAplicado) body.cupom_codigo = cupomAplicado.codigo;
 

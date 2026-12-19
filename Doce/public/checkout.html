@@ -3,24 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Checkout - Doce Gula</title>
+  <title>Checkout - Doce Gula Gourmet</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Inter:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/logo.css">
   <link rel="stylesheet" href="/css/ui-extras.css">
   <link rel="stylesheet" href="/css/extra.css">
   <link rel="stylesheet" href="/css/footer.css">
 </head>
 <body data-with-footer>
+  <script src="/js/sanitize.js"></script>
   <header class="site-header">
     <div class="container header-inner">
-      <a href="/" class="logo">Doce Gula</a>
+      <a href="/" class="logo"><svg class="logo-hat" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(-12 54 47)"><path d="M32 62 C20 62 14 50 22 42 C14 34 18 20 32 22 C34 10 48 6 56 12 C62 4 76 8 78 22 C90 22 94 36 86 44 C94 52 86 62 68 62 Z"/><path d="M36 62 L36 84 C36 88 39 90 43 90 L57 90 C61 90 64 88 64 84 L64 62"/><path d="M36 72 L64 72" stroke-width="2.5"/></g></svg><span class="logo-text"><span class="logo-nome">Doce Gula</span><span class="logo-sub">Gourmet</span></span></a>
       <a href="/" class="btn btn-ghost">Voltar</a>
     </div>
   </header>
 
   <main class="container checkout-main">
+    <div id="email-gate" class="email-gate hidden">
+      <div class="email-gate-card">
+        <h2>Confirme seu e-mail</h2>
+        <p>Para finalizar pedidos, voc&ecirc; precisa confirmar seu e-mail. Enviamos um link de confirma&ccedil;&atilde;o para o seu endere&ccedil;o cadastrado.</p>
+        <p class="email-gate-dica">Verifique sua caixa de entrada (e o spam). Se n&atilde;o recebeu, clique abaixo para reenviar.</p>
+        <div class="email-gate-actions">
+          <button id="btn-gate-reenviar" type="button" class="btn btn-primario">Reenviar e-mail de confirma&ccedil;&atilde;o</button>
+          <a href="/" class="btn btn-secundario">Voltar ao card&aacute;pio</a>
+        </div>
+        <div id="email-gate-debug" class="email-gate-debug hidden"></div>
+      </div>
+    </div>
     <h1>Finalizar pedido</h1>
     <div class="checkout-steps">
     <div class="checkout-step active"><div class="step-num">1</div><div class="step-label">Entrega</div></div>
@@ -114,6 +128,7 @@
   <script src="/js/api.js"></script>
   <script src="/js/ui-extras.js"></script>
   <script src="/js/carrinho.js"></script>
+  <script src="/js/checkout-gate.js"></script>
   <script src="/js/checkout.js"></script>
   <script src="/js/a11y.js"></script>
   <script src="/js/whatsapp.js"></script>

@@ -30,3 +30,22 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 });
+document.addEventListener('DOMContentLoaded', () => {
+  const formEmail = document.getElementById('form-email');
+  if (!formEmail) return;
+  formEmail.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email_novo = document.getElementById('email-novo').value.trim();
+    const senha_atual = document.getElementById('email-senha').value;
+    const btn = e.target.querySelector('button[type="submit"]');
+    btn.disabled = true; btn.textContent = 'Alterando...';
+    try {
+      await adminFetch('/auth/email', { method: 'PATCH', body: { email_novo, senha_atual } });
+      toast('E-mail alterado! Fa\u00e7a login novamente.');
+      setTimeout(() => { logout(); }, 1500);
+    } catch (err) {
+      toast(err.message, 'erro');
+      btn.disabled = false; btn.textContent = 'Alterar e-mail';
+    }
+  });
+});

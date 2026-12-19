@@ -27,7 +27,7 @@ test.describe('API', () => {
 test.describe('Site do cliente', () => {
   test('home carrega com logo e hero', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('.logo')).toContainText('Doce Gula');
+    await expect(page.locator('.site-header .logo')).toContainText('Doce Gula');
     await expect(page.locator('.hero-section h1')).toBeVisible();
   });
   test('catalogo carrega produtos', async ({ page }) => {

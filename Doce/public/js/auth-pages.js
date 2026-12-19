@@ -77,6 +77,12 @@ async function verificarEmail() {
 
   try {
     await apiFetch('/auth/verificar-email', { method: 'POST', body: { token } });
+    try {
+      if (getUsuario()) {
+        const me = await apiFetch('/auth/me');
+        if (me && me.user) setUsuario(me.user);
+      }
+    } catch (e) {}
     spinner.classList.add('hidden');
     icone.textContent = 'OK';
     icone.classList.remove('hidden');

@@ -23,7 +23,7 @@ test.describe('Modo cozinha', () => {
 
     const email = 'coz-' + Date.now() + '@test.com';
     const reg = await request.post('/api/auth/register', { data: { nome: 'Cliente Cozinha', email, senha: 'senha123' } });
-    const clienteToken = (await reg.json()).token;
+    const _rd = await reg.json(); if (_rd.debug_token) await request.post('/api/auth/verificar-email', { data: { token: _rd.debug_token } }); const clienteToken = _rd.token;
 
     await request.post('/api/pedidos', {
       headers: { Authorization: 'Bearer ' + clienteToken },
@@ -45,7 +45,7 @@ test.describe('Fidelidade', () => {
   test('cliente novo tem 0 gasto e proximo marco 100', async ({ request }) => {
     const email = 'fid-novo-' + Date.now() + '@test.com';
     const reg = await request.post('/api/auth/register', { data: { nome: 'Cliente Novo', email, senha: 'senha123' } });
-    const token = (await reg.json()).token;
+    const _rd = await reg.json(); if (_rd.debug_token) await request.post('/api/auth/verificar-email', { data: { token: _rd.debug_token } }); const token = _rd.token;
     const res = await request.get('/api/fidelidade', { headers: { Authorization: 'Bearer ' + token } });
     const data = await res.json();
     expect(data.total_gasto).toBe(0);
@@ -66,7 +66,7 @@ test.describe('Fidelidade', () => {
 
     const email = 'fid-' + Date.now() + '@test.com';
     const reg = await request.post('/api/auth/register', { data: { nome: 'Cliente Fid', email, senha: 'senha123' } });
-    const clienteToken = (await reg.json()).token;
+    const _rd = await reg.json(); if (_rd.debug_token) await request.post('/api/auth/verificar-email', { data: { token: _rd.debug_token } }); const clienteToken = _rd.token;
 
     const pedido = await request.post('/api/pedidos', {
       headers: { Authorization: 'Bearer ' + clienteToken },
@@ -99,7 +99,7 @@ test.describe('Fidelidade', () => {
     const prodId = (await prod.json()).produto.id;
     const email = 'fidck-' + Date.now() + '@test.com';
     const reg = await request.post('/api/auth/register', { data: { nome: 'Cliente Fid Checkout', email, senha: 'senha123' } });
-    const clienteToken = (await reg.json()).token;
+    const _rd = await reg.json(); if (_rd.debug_token) await request.post('/api/auth/verificar-email', { data: { token: _rd.debug_token } }); const clienteToken = _rd.token;
 
     const pedido1 = await request.post('/api/pedidos', {
       headers: { Authorization: 'Bearer ' + clienteToken },

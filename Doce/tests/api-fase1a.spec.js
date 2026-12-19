@@ -65,8 +65,8 @@ test.describe('Pedido minimo', () => {
     prodId = (await prod.json()).produto.id;
     // cria cliente
     const email = 'min-' + Date.now() + '@test.com';
-    const reg = await request.post('/api/auth/register', { data: { nome: 'Cliente Min', email, senha: 'senha123' } });
-    clienteT = (await reg.json()).token;
+    const reg = await request.post('/api/auth/register', { data: { nome: 'Cliente Min', email, senha: 'senha123' } });const _rd = await reg.json(); if (_rd.debug_token) await request.post('/api/auth/verificar-email', { data: { token: _rd.debug_token } }); 
+    clienteT = _rd.token;
   });
 
   test('pedido abaixo do minimo e bloqueado', async ({ request }) => {

@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <title>Imprimir pedido - Doce Gula</title>
+  <title>Imprimir pedido - Doce Gula Gourmet</title>
   <style>
     @page { size: 80mm auto; margin: 4mm; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -34,6 +34,7 @@
   </style>
 </head>
 <body>
+  <script src="/js/sanitize.js"></script>
   <div class="acoes">
     <button class="primary" onclick="window.print()">Imprimir</button>
     <button onclick="window.close()">Fechar</button>
@@ -75,7 +76,7 @@
         '</div>'
       ) : '<div class="endereco"><strong>RETIRADA NA LOJA</strong></div>';
 
-      const obsGeral = p.observacao ? '<div class="obs-geral">OBS: ' + p.observacao + '</div>' : '';
+      const obsGeral = p.observacao ? '<div class="obs-geral">OBS: ' + esc(p.observacao) + '</div>' : '';
 
       const descontoLinha = p.desconto > 0 ? '<div class="total-linha"><span>Desconto</span><span>-' + fmtPreco(p.desconto) + '</span></div>' : '';
       const taxa = p.tipo_entrega === 'entrega' ? '<div class="total-linha"><span>Taxa entrega</span><span>' + fmtPreco(p.taxa_entrega) + '</span></div>' : '';

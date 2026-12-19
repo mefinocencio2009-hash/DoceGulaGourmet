@@ -44,9 +44,14 @@ export function listarAtivos(req, res) {
   const novos = produtos.filter(p => p.criado_em && (now - new Date(p.criado_em).getTime()) < SETE_DIAS);
   const mostrarNovo = novos.length <= 5;
 
+  const addonsCounts = {};
+  db.prepare('SELECT product_id, COUNT(*) as c FROM product_addons WHERE ativo = 1 GROUP BY product_id').all().forEach(r => {
+    addonsCounts[r.product_id] = r.c;
+  });
   for (const p of produtos) {
     p.badge_top = topIds.includes(p.id);
     p.badge_novo = mostrarNovo && p.criado_em && (now - new Date(p.criado_em).getTime()) < SETE_DIAS;
+    p.addons_count = addonsCounts[p.id] || 0;
     delete p.criado_em;
   }
   res.json({ produtos });
@@ -82,7 +87,8 @@ export function buscarPorId(req, res) {
     WHERE p.id = ?
   `).get(id);
   if (!produto || !produto.ativo) return res.status(404).json({ erro: 'Produto nao encontrado' });
-  res.json({ produto });
+  const addons = db.prepare('SELECT id, nome, preco, ordem FROM product_addons WHERE product_id = ? AND ativo = 1 ORDER BY ordem, id').all(id);
+  res.json({ produto: Object.assign({}, produto, { addons }) });
 }
 
 export function criar(req, res, next) {

@@ -34,8 +34,8 @@ async function carregar(silencioso) {
     const ativos = data.pedidos
       .filter(p => ['PENDENTE', 'CONFIRMADO', 'EM_PREPARO', 'PRONTO'].includes(p.status))
       .sort((a, b) => {
-        const pa = STATUS_PRIORIDADE[a.status] ?? 9;
-        const pb = STATUS_PRIORIDADE[b.status] ?? 9;
+        const pa = STATUS_PRIORIDADE[a.status] !== undefined ? STATUS_PRIORIDADE[a.status] : 9;
+        const pb = STATUS_PRIORIDADE[b.status] !== undefined ? STATUS_PRIORIDADE[b.status] : 9;
         if (pa !== pb) return pa - pb;
         return new Date(a.criado_em) - new Date(b.criado_em);
       });
@@ -66,20 +66,22 @@ function renderizar(pedidos) {
 function renderCard(p) {
   const min = tempoMinutos(p.criado_em);
   const classe = classeTempo(p.criado_em);
-  const itens = p.itens ? p.itens.map(i => '<li><strong>' + i.quantidade + 'x</strong> ' + i.produto_nome + (i.observacao ? ' <em>(' + i.observacao + ')</em>' : '') + '</li>').join('') : '<li>Carregando itens...</li>';
-  const obs = p.observacao ? '<p class="cz-card-obs">Obs: ' + p.observacao + '</p>' : '';
-  const proxLabel = p.status === 'PRONTO' ? 'Saiu pra entrega' : 'Avançar';
+  const itens = (p.itens && p.itens.length > 0)
+    ? p.itens.map(i => { const ad = (i.addons && i.addons.length > 0) ? ' <em>+' + i.addons.map(a => esc(a.addon_nome)).join(', +') + '</em>' : ''; const obs = i.observacao ? ' <em>(' + i.observacao + ')</em>' : ''; return '<li><strong>' + i.quantidade + 'x</strong> ' + i.produto_nome + ad + obs + '</li>'; }).join('')
+    : '<li style="opacity:.5">Sem itens</li>';
+  const obs = p.observacao ? '<p class="cz-card-obs">Obs: ' + esc(p.observacao) + '</p>' : '';
+  const proxLabel = p.status === 'PRONTO' ? 'Saiu pra entrega' : 'Avan\u00e7ar';
   return '<div class="cz-card ' + classe + '" data-pedido="' + p.id + '">' +
     '<div class="cz-card-top">' +
     '<span class="cz-card-numero">#' + p.id + '</span>' +
     '<span class="cz-card-tempo">' + min + 'min</span>' +
     '</div>' +
     '<span class="cz-card-status cz-status-' + p.status + '">' + (STATUS_LABEL[p.status] || p.status) + '</span>' +
-    '<p class="cz-card-cliente">' + (p.cliente_nome || 'Cliente') + ' · ' + (p.tipo_entrega === 'retirada' ? 'Retirada' : 'Entrega') + '</p>' +
+    '<p class="cz-card-cliente">' + esc(p.cliente_nome || 'Cliente') + ' \u00b7 ' + (p.tipo_entrega === 'retirada' ? 'Retirada' : 'Entrega') + '</p>' +
     '<ul class="cz-card-itens">' + itens + '</ul>' +
     obs +
     '<div class="cz-card-acoes">' +
-    '<button class="cz-btn-avancar" onclick="avancar(' + p.id + ',\'' + p.status + '\')">' + proxLabel + ' ââ€ â€™</button>' +
+    '<button class="cz-btn-avancar" onclick="avancar(' + p.id + ',\'' + p.status + '\')">' + proxLabel + ' \u2192</button>' +
     '<button class="cz-btn-cancelar" onclick="cancelarPedido(' + p.id + ')">Cancelar</button>' +
     '</div></div>';
 }
@@ -92,7 +94,7 @@ async function avancar(id, status) {
     if (r && r.cupons_fidelidade && r.cupons_fidelidade.length > 0) {
       toast('Cliente ganhou ' + r.cupons_fidelidade.length + ' cupom(ns) de fidelidade!', 'sucesso');
     } else {
-      toast('Pedido #' + id + ' avançado');
+      toast('Pedido #' + id + ' avan\u00e7ado');
     }
     await carregar(true);
   } catch (err) { toast(err.message, 'erro'); }
@@ -116,7 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const somAtivo = localStorage.getItem('cz_som_ativo') === '1';
   btnSom.textContent = 'Som: ' + (somAtivo ? 'ON' : 'OFF');
   if (somAtivo) {
-    try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch {}
+    try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
   }
   btnSom.onclick = () => {
     if (localStorage.getItem('cz_som_ativo') === '1') {
@@ -130,7 +132,7 @@ document.addEventListener('DOMContentLoaded', () => {
         btnSom.textContent = 'Som: ON';
         tocarSom();
         toast('Som ativado');
-      } catch { toast('Nao foi possivel ativar o som', 'erro'); }
+      } catch (e) { toast('N\u00e3o foi poss\u00edvel ativar o som', 'erro'); }
     }
   };
 

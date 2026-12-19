@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard - Doce Gula Admin</title>
+  <title>Dashboard - Doce Gula Gourmet | Admin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Inter:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/admin.css">
+  <link rel="stylesheet" href="/css/logo.css">
 </head>
 <body>
+  <script src="/js/sanitize.js"></script>
   <div class="admin-layout">
     <aside id="sidebar"></aside>
     <main class="admin-main">
@@ -29,10 +31,10 @@
       </div>
 
       <div class="kpi-grid">
-        <div class="kpi-card"><div class="kpi-label">Pedidos</div><div class="kpi-valor" id="kpi-pedidos">-</div></div>
-        <div class="kpi-card"><div class="kpi-label">Faturamento</div><div class="kpi-valor destaque" id="kpi-faturamento">-</div></div>
-        <div class="kpi-card"><div class="kpi-label">Ticket medio</div><div class="kpi-valor" id="kpi-ticket">-</div></div>
-        <div class="kpi-card"><div class="kpi-label">Em andamento</div><div class="kpi-valor" id="kpi-andamento">-</div></div>
+        <div class="kpi-card kpi-blue"><div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></svg></div><div class="kpi-content"><div class="kpi-label">Pedidos</div><div class="kpi-valor" id="kpi-pedidos">-</div></div></div>
+        <div class="kpi-card kpi-green"><div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div class="kpi-content"><div class="kpi-label">Faturamento</div><div class="kpi-valor destaque" id="kpi-faturamento">-</div></div></div>
+        <div class="kpi-card kpi-yellow"><div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div class="kpi-content"><div class="kpi-label">Ticket medio</div><div class="kpi-valor" id="kpi-ticket">-</div></div></div>
+        <div class="kpi-card kpi-purple"><div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="kpi-content"><div class="kpi-label">Em andamento</div><div class="kpi-valor" id="kpi-andamento">-</div></div></div>
       </div>
 
       <div class="chart-card">

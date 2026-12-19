@@ -81,9 +81,14 @@ export function refresh(req, res) {
   if (!row) return res.status(401).json({ erro: 'Refresh token invalido ou expirado' });
   const user = db.prepare('SELECT * FROM users WHERE id = ?').get(row.user_id);
   if (!user) return res.status(401).json({ erro: 'Usuario nao encontrado' });
+
+  // Rotate: revoke old, issue new (single-use refresh token)
+  revogarRefreshToken(refresh_token);
+  const { token: novo_refresh } = gerarRefreshToken(user.id);
   const token = gerarAccessToken({ id: user.id, email: user.email, role: user.role });
   return res.json({
     token,
+    refresh_token: novo_refresh,
     user: {
       id: user.id, nome: user.nome, email: user.email,
       telefone: user.telefone, role: user.role,
@@ -209,5 +214,28 @@ export async function resetarSenha(req, res, next) {
     db.prepare('UPDATE users SET senha_hash = ?, reset_token = NULL, reset_expira_em = NULL WHERE id = ?').run(novoHash, user.id);
     revogarTodosDoUsuario(user.id);
     return res.json({ ok: true, mensagem: 'Senha alterada. Faca login com a nova senha.' });
+  } catch (err) { next(err); }
+}
+export async function trocarEmail(req, res, next) {
+  try {
+    const { senha_atual, email_novo } = req.body || {};
+    if (!senha_atual || !email_novo) return res.status(400).json({ erro: 'Senha e email sao obrigatorios' });
+    if (!EMAIL_REGEX.test(email_novo)) return res.status(400).json({ erro: 'Email invalido' });
+
+    const user = db.prepare('SELECT * FROM users WHERE id = ?').get(req.user.id);
+    if (!user) return res.status(404).json({ erro: 'Usuario nao encontrado' });
+
+    const ok = await verifyPassword(senha_atual, user.senha_hash);
+    if (!ok) return res.status(401).json({ erro: 'Senha incorreta' });
+
+    const emailNorm = email_novo.toLowerCase().trim();
+    if (emailNorm === user.email) return res.status(400).json({ erro: 'Novo email deve ser diferente do atual' });
+
+    const existe = db.prepare('SELECT id FROM users WHERE email = ? AND id <> ?').get(emailNorm, user.id);
+    if (existe) return res.status(409).json({ erro: 'Este email ja esta em uso' });
+
+    db.prepare('UPDATE users SET email = ?, email_verificado = 1, email_token = NULL, reset_token = NULL, reset_expira_em = NULL WHERE id = ?').run(emailNorm, user.id);
+    revogarTodosDoUsuario(user.id);
+    return res.json({ ok: true, email: emailNorm, mensagem: 'Email alterado. Faca login novamente.' });
   } catch (err) { next(err); }
 }
